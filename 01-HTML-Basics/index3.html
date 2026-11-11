@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        HTML FORMS BASİCS
+    </title>
+</head>
+
+<body bgcolor="#f0f4f8">
+    <h1>Student Registration Panel</h1>
+    <hr><br>
+
+    <h2>University Profile & Image Test</h2>
+
+    <img src="logo.jpg" alt="Univesity Logo" title="Student Portal" width="150">
+    <p>
+        Welcome to the registration system. Please fill out the form below carefully.
+    </p>
+    <hr>
+
+    <h2>registration Form</h2>
+    <form action="#" method="post">
+        <fieldset>
+            <legend><b>Account Credentials</b></legend>[
+
+            <label>Username:</label><br>
+            <input type="text" name="username" placeholder="Enter your username" value="admin" required><br><br>
+
+            <label>Password:</label><br>
+            <input type="password" name="password" placeholder="Enter your password" required><br><br>
+
+            <label>Email Address:</label><br>
+            <input type="email" name="email" placeholder="example@mail.com" required><br><br>
+        </fieldset>
+
+        <fieldset>
+            <legend><b>Personal Information</b></legend>
+
+            <label>Date of Birth:</label><br>
+            <input type="date" name="birthdate"><br><br>
+
+            <label>Age (18-27):</label><br>
+            <input type="number" name="age" min="18" max="27" value="20"><br><br>
+
+            <label>Skill Level (Range 0-20):</label><br>
+            <input type="range" name="skill_level" min="0" max="20" step="5"><br><br>
+
+            <label>Favorite Color:</label><br>
+            <input type="color" name="favorite_color"><br><br>
+
+            <label>Department Category:</label><br>
+            <select name="department">
+                <option value="">Select a department...</option>
+                <optgroup label="Engineering">
+                    <option value="software" selected>Software Engineering</option>
+                    <option value="computer">Computer Engineering</option>
+                </optgroup>
+                <optgroup label="Vocational Programs">
+                    <option value="web_dev">Web Programming</option>
+                </optgroup>
+            </select><br><br>
+
+            <label>Preferred Web Browser:</label><br>
+            <input list="browsers" name="browser" placeholder="Type or select a browser">
+            <datalist id="browsers">
+                <option value="Google Chrome">
+                <option value="Mozilla Firefox">
+                <option value="Safari">
+                <option value="Edge">
+            </datalist><br><br>
+
+            <p><b>Gender:</b></p> 
+            <label> 
+                <input type="radio" name="gender" value="female" checked> Female 
+            </label>
+            <label> 
+                <input type="radio" name="gender" value="male"> Male 
+            </label><br><br>
+
+            <label>Short Bio / Address:</label><br> 
+            <textarea name="bio" rows="4" cols="40"
+                placeholder="Write something about yourself..."></textarea><br><br> 
+
+            <label>Upload Document / Photo:</label><br> 
+            <input type="file" name="document"><br><br> 
+
+            <label>
+                <input type="checkbox" name="terms" value="accepted" required>
+                I read and accept the terms and conditions.
+            </label><br><br>
+
+            <input type="submit" value="Submit Form"> 
+            <input type="reset" value="Clear Form">
+
+        </fieldset>
+    </form>
+</body>
+</html>
