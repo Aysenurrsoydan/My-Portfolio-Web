@@ -1,0 +1,49 @@
+@import "text.css";
+
+* {
+    color: #333333;
+}
+
+body {
+    background: #eef2f5;
+}
+
+#container {
+    background: #ffffff;
+}
+
+header {
+    background: #2c3e50;
+}
+
+header h1 {
+    color: white;
+}
+
+footer {
+    background: #bdc3c7;
+}
+
+h1, h3 {
+    color: #1a5276;
+}
+
+.title-highlight {
+    color: #d35400;
+}
+
+#special-note {
+    color: green;
+}
+
+article p b {
+    color: red;
+}
+
+article p em {
+    color: blue;
+}
+
+aside ul li {
+    color: purple;
+}
