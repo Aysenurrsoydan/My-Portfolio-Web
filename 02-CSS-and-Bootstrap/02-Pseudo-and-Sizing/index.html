@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pseudo-Elements, Pseudo-Classes & Sizing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <h2>Interactive CSS Pseudo-Elements & Classes</h2>
+        
+        <p class="article-text">
+            CSS pseudo-elements and pseudo-classes allow you to style specific parts of an element or target elements based on their dynamic state. Select any text on this page to see the custom selection highlight in action.
+        </p>
+
+        <div class="badge-box" data-tag="[NEW] " data-status=" [ACTIVE]">
+            System Status Module
+        </div>
+
+        <p>
+            Check out my repositories: 
+            <a href="https://github.com" target="_blank">My GitHub Profile</a>
+        </p>
+
+        <h3>Task Queue</h3>
+        <ul class="task-list">
+            <li>Initialize project repository</li>
+            <li>Configure semantic HTML layout</li>
+            <li></li>
+            <li>Implement CSS pseudo-classes</li>
+        </ul>
+
+        <h3>Interactive Controls</h3>
+        <input type="text" placeholder="Type your search query here...">
+        <br><br>
+
+        <input type="checkbox" id="toggle-box" class="toggle-check">
+        <label for="toggle-box" class="toggle-btn" data-show="Show Details" data-hide="Hide Details"></label>
+        
+        <div class="secret-panel">
+            This panel is hidden or shown purely using the CSS :checked pseudo-class!
+        </div>
+
+    </div>
+
+</body>
+</html>

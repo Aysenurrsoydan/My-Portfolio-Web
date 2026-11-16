@@ -1,0 +1,85 @@
+.main-container {
+    width: 80%;
+    max-width: 800px;
+}
+
+.article-text::first-letter {
+    color: red;
+    font-size: 40px;
+}
+
+.article-text::first-line {
+    background-color: #fff3cd;
+}
+
+::selection {
+    background-color: yellow;
+    color: brown;
+}
+
+.badge-box {
+    width: max-content;
+    background-color: #e8f4f8;
+}
+
+.badge-box::before {
+    content: attr(data-tag);
+    background-color: brown;
+    color: white;
+}
+
+.badge-box::after {
+    content: attr(data-status);
+    background-color: green;
+    color: white;
+}
+
+a[target="_blank"]::after {
+    content: " (" attr(href) ")";
+    color: gray;
+}
+
+a:hover {
+    background-color: orangered;
+    color: white;
+}
+
+.task-list li:first-child {
+    background-color: lightgreen;
+}
+
+.task-list li:last-child {
+    background-color: lightblue;
+}
+
+.task-list li:empty {
+    display: none;
+}
+
+.task-list li:hover {
+    background-color: purple;
+    color: white;
+}
+
+input::placeholder {
+    color: green;
+}
+
+input:focus {
+    border-color: green;
+    color: red;
+}
+
+.toggle-btn::before {
+    content: attr(data-hide);
+    background-color: lime;
+}
+
+.toggle-check:checked + .toggle-btn::before {
+    content: attr(data-show);
+    background-color: orange;
+}
+
+.toggle-check:checked + .toggle-btn + .secret-panel {
+    display: none;
+}
