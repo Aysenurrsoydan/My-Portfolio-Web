@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap 5 Forms, Validation, and Dark Mode</title>
+  <!-- Bootstrap 5.3 CSS via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <!-- Page Header -->
+  <div class="container-fluid bg-dark text-white py-4 mb-4">
+    <div class="container">
+      <h1>Forms, Validation &amp; Dark Mode</h1>
+      <p class="mb-0">Module 5: Form Controls, Input Groups, Floating Labels, Validation States, and Themes</p>
+    </div>
+  </div>
+
+  <div class="container mb-5">
+    <div class="row g-4">
+
+      <!-- LEFT COLUMN: Standard Form Controls & Validation (Slides 27-31) -->
+      <div class="col-12 col-lg-7">
+        <div class="bg-white p-4 rounded border shadow-sm">
+          <h4 class="mb-3">1. Student Registration Form (Validated)</h4>
+
+          <!-- was-validated activates Bootstrap valid/invalid feedback styles -->
+          <form class="was-validated">
+            <!-- Standard Text Input with Validation -->
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="fullName" value="Aysenur Soydan" required>
+              <div class="valid-feedback">Looks good!</div>
+            </div>
+
+            <!-- Email Input with Invalid Example -->
+            <div class="mb-3">
+              <label for="studentEmail" class="form-label">University Email</label>
+              <input type="email" class="form-control" id="studentEmail" value="invalid-email" required>
+              <div class="invalid-feedback">Please enter a valid email address (e.g., name@atu.edu.tr).</div>
+            </div>
+
+            <!-- Select Menu (Slide 29) -->
+            <div class="mb-3">
+              <label for="department" class="form-label">Department</label>
+              <select class="form-select" id="department" required>
+                <option value="">Choose your department...</option>
+                <option selected>Software Engineering</option>
+                <option>Computer Engineering</option>
+                <option>Artificial Intelligence Engineering</option>
+              </select>
+            </div>
+
+            <!-- Textarea (Slide 28) -->
+            <div class="mb-3">
+              <label for="bio" class="form-label">Short Bio</label>
+              <textarea class="form-control" id="bio" rows="3" placeholder="Tell us about your internship goals..."></textarea>
+            </div>
+
+            <!-- Checkboxes, Radio Buttons & Switches (Slide 30) -->
+            <div class="mb-3">
+              <label class="form-label d-block">Internship Track (Radio)</label>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="track" id="frontend" checked>
+                <label class="form-check-label" for="frontend">Frontend</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="track" id="backend">
+                <label class="form-check-label" for="backend">Backend</label>
+              </div>
+            </div>
+
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="terms" required>
+              <label class="form-check-label" for="terms">Agree to terms and conditions</label>
+              <div class="invalid-feedback">You must agree before submitting.</div>
+            </div>
+
+            <div class="form-check form-switch mb-4">
+              <input class="form-check-input" type="checkbox" id="emailAlerts" checked>
+              <label class="form-check-label" for="emailAlerts">Receive internship email alerts</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Register Now</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Input Groups, Floating Labels & Dark Mode (Slides 41-42) -->
+      <div class="col-12 col-lg-5">
+        <!-- Input Groups & Floating Labels Card -->
+        <div class="bg-white p-4 rounded border shadow-sm mb-4">
+          <h4 class="mb-3">2. Input Groups &amp; Floating Labels</h4>
+
+          <!-- Input Group with @ and Button -->
+          <label class="form-label">GitHub Username</label>
+          <div class="input-group mb-3">
+            <span class="input-group-text">@</span>
+            <input type="text" class="form-control" placeholder="Aysenurrsoydan">
+            <button class="btn btn-outline-primary" type="button">Verify</button>
+          </div>
+
+          <!-- Input Group with Prefix and Suffix -->
+          <label class="form-label">Target Monthly Stipend</label>
+          <div class="input-group mb-3">
+            <span class="input-group-text">TL</span>
+            <input type="number" class="form-control" placeholder="15000">
+            <span class="input-group-text">.00</span>
+          </div>
+
+          <!-- Floating Label (input MUST come before label) -->
+          <div class="form-floating">
+            <input type="email" class="form-control" id="floatingEmail" placeholder="name@example.com">
+            <label for="floatingEmail">Floating Email Address</label>
+          </div>
+        </div>
+
+        <!-- Component-Level Dark Mode Card (Slide 42) -->
+        <div class="card shadow-sm" data-bs-theme="dark">
+          <div class="card-body">
+            <span class="badge text-bg-primary mb-2">Bootstrap 5.3 Feature</span>
+            <h5 class="card-title">Dark Mode Component</h5>
+            <p class="card-text text-secondary">
+              Adding <code>data-bs-theme="dark"</code> switches this card and its form inputs to dark mode automatically.
+            </p>
+            <input type="text" class="form-control mb-3" placeholder="Dark themed input...">
+            <button type="button" class="btn btn-primary btn-sm">Save Theme</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

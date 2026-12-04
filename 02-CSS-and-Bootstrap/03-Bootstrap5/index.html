@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shoply | Responsive E-Commerce Catalog (Bootstrap 5)</title>
+  <!-- Bootstrap 5.3 CSS via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <!-- 1. NAVIGATION BAR (Slide 45) -->
+  <nav class="navbar navbar-expand-lg bg-dark sticky-top" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Shoply</a>
+
+      <!-- Mobile Menu Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#shoplyNav" aria-controls="shoplyNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navigation Links & Cart Button -->
+      <div class="collapse navbar-collapse" id="shoplyNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#catalog">Products</a>
+          </li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="#">
+          Cart <span class="badge text-bg-light ms-1">3</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. MAIN CONTENT CONTAINER (Slide 45) -->
+  <main class="container py-4">
+
+    <!-- Promotional Alert Banner -->
+    <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+      <strong>Special Offer:</strong> Free shipping on all orders over 1,000 TL!
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <!-- Section Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3" id="catalog">
+      <h4 class="mb-0">Featured Products</h4>
+      <span class="text-secondary small">Showing 1–4 of 12 products</span>
+    </div>
+
+    <!-- 3. RESPONSIVE 4-PRODUCT CATALOG GRID (Slides 43-44) -->
+    <!-- Phone: 1/row (col-12) | Tablet: 2/row (col-md-6) | Desktop: 4/row (col-lg-3) -->
+    <div class="row g-4">
+
+      <!-- Product 1: Running Shoe -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm position-relative">
+          <span class="badge text-bg-danger position-absolute top-0 start-0 m-2">Sale</span>
+          <img src="https://placehold.co/400x260/f8f9fa/0d6efd?text=Running+Shoe" class="card-img-top p-3" alt="Running shoe">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Running Shoe</h5>
+            <p class="card-text text-secondary">Lightweight everyday sneaker with soft cushioning.</p>
+            <div class="mt-auto">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-danger text-decoration-line-through">2,499 TL</span>
+                <strong class="text-primary fs-4">1,899 TL</strong>
+              </div>
+              <button type="button" class="btn btn-primary w-100">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2: Smart Watch -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm position-relative">
+          <span class="badge text-bg-success position-absolute top-0 start-0 m-2">New</span>
+          <img src="https://placehold.co/400x260/f8f9fa/198754?text=Smart+Watch" class="card-img-top p-3" alt="Smart fitness watch">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Smart Watch</h5>
+            <p class="card-text text-secondary">Smart fitness watch with heart-rate tracking.</p>
+            <div class="mt-auto">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-danger text-decoration-line-through">4,150 TL</span>
+                <strong class="text-primary fs-4">3,299 TL</strong>
+              </div>
+              <button type="button" class="btn btn-primary w-100">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3: Wireless Headphones -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm position-relative">
+          <span class="badge text-bg-warning position-absolute top-0 start-0 m-2">Hot</span>
+          <img src="https://placehold.co/400x260/f8f9fa/212529?text=Headphones" class="card-img-top p-3" alt="Wireless headphones">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Headphones</h5>
+            <p class="card-text text-secondary">Wireless audio with active noise cancellation.</p>
+            <div class="mt-auto">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-danger text-decoration-line-through">3,190 TL</span>
+                <strong class="text-primary fs-4">2,749 TL</strong>
+              </div>
+              <button type="button" class="btn btn-primary w-100">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4: Travel Backpack -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm position-relative">
+          <span class="badge text-bg-danger position-absolute top-0 start-0 m-2">Sale</span>
+          <img src="https://placehold.co/400x260/f8f9fa/6f42c1?text=Backpack" class="card-img-top p-3" alt="Light travel backpack">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Backpack</h5>
+            <p class="card-text text-secondary">Light travel bag with padded laptop compartment.</p>
+            <div class="mt-auto">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-danger text-decoration-line-through">1,950 TL</span>
+                <strong class="text-primary fs-4">1,499 TL</strong>
+              </div>
+              <button type="button" class="btn btn-primary w-100">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 4. CATALOG PAGINATION (Slide 45) -->
+    <nav aria-label="Catalog pages" class="mt-5">
+      <ul class="pagination justify-content-center">
+        <li class="page-item disabled">
+          <a class="page-link" href="#" tabindex="-1" aria-disabled="true">&lt;</a>
+        </li>
+        <li class="page-item active" aria-current="page">
+          <span class="page-link">1</span>
+        </li>
+        <li class="page-item"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" href="#">3</a></li>
+        <li class="page-item"><a class="page-link" href="#">&gt;</a></li>
+      </ul>
+    </nav>
+
+  </main>
+
+  <!-- Bootstrap 5.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
