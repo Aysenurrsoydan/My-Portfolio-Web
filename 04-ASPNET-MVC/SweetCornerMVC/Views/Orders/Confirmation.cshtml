@@ -1,0 +1,17 @@
+﻿@{
+    ViewBag.Title = "Order Received";
+}
+
+<div class="container py-4">
+    <div class="card border-success shadow-sm" style="max-width: 450px;">
+        <div class="card-body">
+            <h2 class="text-success">@ViewBag.Title</h2>
+            <p><strong>Product:</strong> @ViewBag.Product</p>
+            <p><strong>Quantity:</strong> @ViewBag.Quantity</p>
+            <h4>Total: @ViewBag.Total TL</h4>
+            <a href="@Url.Action("Create", "Orders")" class="btn btn-outline-primary mt-2">
+                New Order
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+﻿@model List<SweetCornerMVC.Models.Product>
+
+@{
+    ViewBag.Title = "Bakery Menu";
+}
+
+<h2 class="mb-3">@ViewBag.Title</h2>
+<p class="text-muted">Total products: @Model.Count</p>
+
+<div class="row g-3">
+    @foreach (var p in Model)
+    {
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h5>@p.Name</h5>
+                <p class="text-success fw-bold">@p.Price.ToString("0.00") TL</p>
+                <a class="btn btn-outline-primary"
+                   href="@Url.Action("Details", "Products", new { id = p.Id })">
+                    View Details
+                </a>
+            </div>
+        </div>
+    }
+</div>

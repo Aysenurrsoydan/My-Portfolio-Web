@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Sweet Corner</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/bootstrap.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/Site.css")" />
+</head>
+<body>
+    <nav class="navbar navbar-expand navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">Sweet Corner</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="@Url.Action("Index", "Home")">Home</a>
+                <a class="nav-link" href="@Url.Action("Index", "Products")">Menu</a>
+                <a class="nav-link" href="@Url.Action("Create", "Orders")">Order</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        @RenderBody()
+    </main>
+</body>
+</html>

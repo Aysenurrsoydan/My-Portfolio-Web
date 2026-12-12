@@ -1,0 +1,15 @@
+﻿@model SweetCornerMVC.Models.Product
+
+@{
+    ViewBag.Title = "Product Details";
+}
+
+<div class="card shadow-sm" style="max-width: 450px;">
+    <div class="card-body">
+        <h3>@Model.Name</h3>
+        <p class="text-success fs-5">Price: @Model.Price.ToString("0.00") TL</p>
+        <a href="@Url.Action("Index", "Products")" class="btn btn-secondary">
+            Back to Menu
+        </a>
+    </div>
+</div>

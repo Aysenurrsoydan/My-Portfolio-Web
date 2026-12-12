@@ -1,0 +1,27 @@
+﻿@{
+    ViewBag.Title = "Sweet Corner Order";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<form method="post" action="@Url.Action("Create", "Orders")" style="max-width: 400px;">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Product</label>
+        <select name="product" class="form-select">
+            <option value="Chocolate Cake">Chocolate Cake</option>
+            <option value="Croissant">Croissant</option>
+            <option value="Macaron Box">Macaron Box</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Quantity</label>
+        <input type="number" name="quantity" value="2" min="1" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Place Order
+    </button>
+</form>
