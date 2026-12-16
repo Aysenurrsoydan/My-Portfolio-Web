@@ -1,0 +1,25 @@
+﻿@model SweetCornerMVC.Models.Order
+
+<h2>Delete Order #@Model.OrderID?</h2>
+
+<div class="alert alert-danger">
+    This action removes the order from the list.
+</div>
+
+<dl class="dl-horizontal">
+    <dt>Customer</dt>
+    <dd>@Model.CustomerName</dd>
+    <dt>Product</dt>
+    <dd>@Model.ProductName</dd>
+    <dt>Quantity</dt>
+    <dd>@Model.Quantity</dd>
+</dl>
+
+@using (Html.BeginForm("Delete", "Orders", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.Hidden("id", Model.OrderID)
+
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-secondary" })
+}

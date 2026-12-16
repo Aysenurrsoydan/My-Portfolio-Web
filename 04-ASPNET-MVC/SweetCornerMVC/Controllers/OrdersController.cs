@@ -1,42 +1,109 @@
-﻿using System.Web.Mvc;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
+using SweetCornerMVC.Models;
 
 namespace SweetCornerMVC.Controllers
 {
     public class OrdersController : Controller
     {
-        // GET: /Orders/Create -> Displays the empty order form
+        private static readonly List<Order> Orders = new List<Order>();
+        private static int nextOrderId = 1;
+
+        // GET: /Orders/Index -> Lists all orders stored in memory
+        [HttpGet]
+        public ActionResult Index()
+        {
+            return View(Orders.OrderBy(o => o.OrderID).ToList());
+        }
+
+        // GET: /Orders/Create -> Opens the empty order form
         [HttpGet]
         public ActionResult Create()
         {
-            return View();
+            return View(new Order { CustomerID = 101 });
         }
 
-        // POST: /Orders/Create -> Processes submitted form data
+        // POST: /Orders/Create -> Validates, assigns OrderID, adds to list, redirects to Index
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(string product, int quantity)
+        public ActionResult Create(Order order)
         {
-            if (quantity < 1 ||
-                (product != "Chocolate Cake" && product != "Croissant" && product != "Macaron Box"))
+            if (!ModelState.IsValid)
             {
-                return Content("Invalid order.");
+                return View(order);
             }
 
-            decimal price = 120m;
-            if (product == "Chocolate Cake")
+            order.OrderID = nextOrderId++;
+            Orders.Add(order);
+            return RedirectToAction("Index");
+        }
+
+        // GET: /Orders/Edit/1 -> Loads one order into the Edit form
+        [HttpGet]
+        public ActionResult Edit(int id)
+        {
+            var order = Orders.FirstOrDefault(o => o.OrderID == id);
+            if (order == null)
             {
-                price = 650m;
-            }
-            else if (product == "Macaron Box")
-            {
-                price = 450m;
+                return HttpNotFound();
             }
 
-            ViewBag.Product = product;
-            ViewBag.Quantity = quantity;
-            ViewBag.Total = (price * quantity).ToString("0.00");
+            return View(order);
+        }
 
-            return View("Confirmation");
+        // POST: /Orders/Edit -> Updates editable fields of the existing order
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(Order updated)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(updated);
+            }
+
+            var current = Orders.FirstOrDefault(o => o.OrderID == updated.OrderID);
+            if (current == null)
+            {
+                return HttpNotFound();
+            }
+
+            current.CustomerName = updated.CustomerName;
+            current.ProductName = updated.ProductName;
+            current.Quantity = updated.Quantity;
+            current.Address = updated.Address;
+            current.IsGift = updated.IsGift;
+
+            return RedirectToAction("Index");
+        }
+
+        // GET: /Orders/Delete/1 -> Opens confirmation page before deletion
+        [HttpGet]
+        public ActionResult Delete(int id)
+        {
+            var order = Orders.FirstOrDefault(o => o.OrderID == id);
+            if (order == null)
+            {
+                return HttpNotFound();
+            }
+
+            return View(order);
+        }
+
+        // POST: /Orders/Delete/1 -> Removes the order after confirmation
+        [HttpPost]
+        [ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public ActionResult DeleteConfirmed(int id)
+        {
+            var order = Orders.FirstOrDefault(o => o.OrderID == id);
+            if (order == null)
+            {
+                return HttpNotFound();
+            }
+
+            Orders.Remove(order);
+            return RedirectToAction("Index");
         }
     }
 }

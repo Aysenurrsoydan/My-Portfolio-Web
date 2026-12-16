@@ -1,27 +1,46 @@
-﻿@{
-    ViewBag.Title = "Sweet Corner Order";
-}
+﻿@model SweetCornerMVC.Models.Order
+@using System.Web.Mvc
 
-<h2>@ViewBag.Title</h2>
+<h2>Sweet Corner Order</h2>
 
-<form method="post" action="@Url.Action("Create", "Orders")" style="max-width: 400px;">
+@using (Html.BeginForm("Create", "Orders", FormMethod.Post))
+{
     @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.CustomerID)
 
-    <div class="mb-3">
-        <label class="form-label">Product</label>
-        <select name="product" class="form-select">
-            <option value="Chocolate Cake">Chocolate Cake</option>
-            <option value="Croissant">Croissant</option>
-            <option value="Macaron Box">Macaron Box</option>
-        </select>
+    @Html.ValidationSummary(false, "Please correct the following:", new { @class = "text-danger" })
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.CustomerName)
+        @Html.TextBoxFor(m => m.CustomerName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.CustomerName, "", new { @class = "text-danger" })
     </div>
 
-    <div class="mb-3">
-        <label class="form-label">Quantity</label>
-        <input type="number" name="quantity" value="2" min="1" class="form-control" />
+    <div class="form-group">
+        @Html.LabelFor(m => m.ProductName)
+        @Html.DropDownListFor(m => m.ProductName,
+            new SelectList(new[] { "Chocolate Cake", "Cheesecake", "Cookie" }),
+            "Select a product",
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.ProductName, "", new { @class = "text-danger" })
     </div>
 
-    <button type="submit" class="btn btn-success">
-        Place Order
-    </button>
-</form>
+    <div class="form-group">
+        @Html.LabelFor(m => m.Quantity)
+        @Html.TextBoxFor(m => m.Quantity, new { type = "number", @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Quantity, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Address)
+        @Html.TextAreaFor(m => m.Address, new { @class = "form-control", rows = 3 })
+        @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="checkbox">
+        @Html.CheckBoxFor(m => m.IsGift)
+        <label for="IsGift">Gift wrap</label>
+    </div>
+
+    <button type="submit" class="btn btn-danger">Place Order</button>
+}

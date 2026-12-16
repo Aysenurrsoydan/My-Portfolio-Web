@@ -1,0 +1,16 @@
+﻿@model SweetCornerMVC.Models.Order
+
+<h2>Order Received!</h2>
+
+<div class="alert alert-success">
+    Submitted successfully (not saved).
+</div>
+
+<p>Customer ID: @Html.DisplayFor(m => m.CustomerID)</p>
+<p>Customer: @Html.DisplayFor(m => m.CustomerName)</p>
+<p>Product: @Html.DisplayFor(m => m.ProductName)</p>
+<p>Quantity: @Html.DisplayFor(m => m.Quantity)</p>
+<p>Address: @Html.DisplayFor(m => m.Address)</p>
+<p>Gift wrap: @(Model.IsGift ? "Yes" : "No")</p>
+
+<a href="@Url.Action("Create", "Orders")" class="btn btn-default">New Order</a>
