@@ -1,0 +1,13 @@
+# Visual Studio
+.vs/
+**/bin/
+**/obj/
+**/packages/
+
+# User-specific files
+*.user
+*.suo
+
+# Local database
+**/App_Data/*.mdf
+**/App_Data/*.ldf
