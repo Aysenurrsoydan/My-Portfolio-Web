@@ -1,0 +1,13 @@
+﻿<div class="container py-4">
+    <div class="card border-success shadow-sm">
+        <div class="card-body">
+            <h2 class="text-success">Request Received</h2>
+            <p>Course: @ViewBag.Course</p>
+            <p>Months: @ViewBag.Months</p>
+            <h4>Total: @ViewBag.Total TL</h4>
+            <a href="@Url.Action("Create", "Enrollments")" class="btn btn-outline-primary">
+                New Request
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+﻿@model List<StudentManagementSystem.Models.Student>
+
+<div class="row g-3">
+    @foreach (var s in Model)
+        {
+        <div class="col-md-4">
+            <div class="card p-3">
+                <h5>@s.FullName</h5>
+                <p>@s.Department - Year @s.Year</p>
+                <a class="btn btn-outline-primary"
+                   href="@Url.Action("Details", "Students", new { id = s.Id })">
+                    View Details
+                </a>
+            </div>
+        </div>
+        }
+</div>

@@ -1,0 +1,18 @@
+﻿<h2>Course Enrollment Request</h2>
+
+<form method="post" action="@Url.Action("Create", "Enrollments")">
+    @Html.AntiForgeryToken()
+
+    <label class="form-label">Course</label>
+    <select name="course" class="form-select">
+        <option>Software Track</option>
+        <option>Web Track</option>
+    </select>
+
+    <label class="form-label">Months</label>
+    <input type="number" name="months" value="2" min="1" class="form-control" />
+
+    <button type="submit" class="btn btn-success">
+        Submit Request
+    </button>
+</form>
