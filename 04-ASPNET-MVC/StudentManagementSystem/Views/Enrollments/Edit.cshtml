@@ -1,0 +1,59 @@
+﻿@model StudentManagementSystem.Models.Enrollment
+
+<h2>Edit Enrollment #@Model.EnrollmentID</h2>
+
+@using (Html.BeginForm("Edit", "Enrollments", FormMethod.Post))
+    {
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.EnrollmentID)
+    @Html.HiddenFor(m => m.StudentID)
+    @Html.ValidationSummary(false, "",
+        new { @class = "text-danger" })
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.StudentName)
+        @Html.TextBoxFor(m => m.StudentName,
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.StudentName,
+            "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.CourseName)
+        @Html.DropDownListFor(m => m.CourseName,
+            new SelectList(new[]
+            {
+                "Software Track", "Web Track", "Data Track"
+            }), "Select a course",
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.CourseName,
+            "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Months)
+        @Html.TextBoxFor(m => m.Months,
+            new { type = "number", @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Months,
+            "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Address)
+        @Html.TextAreaFor(m => m.Address,
+            new { @class = "form-control", rows = 3 })
+        @Html.ValidationMessageFor(m => m.Address,
+            "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.CheckBoxFor(m => m.IsScholarship)
+        <label for="IsScholarship">Scholarship</label>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Save Changes
+    </button>
+    @Html.ActionLink("Cancel", "Index", null,
+        new { @class = "btn btn-outline-secondary" })
+    }
