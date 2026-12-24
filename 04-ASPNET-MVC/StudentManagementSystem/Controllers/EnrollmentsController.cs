@@ -33,5 +33,33 @@ namespace StudentManagementSystem.Controllers
 
             return View(enrollments);
             }
+
+        [HttpGet]
+        public ActionResult Index()
+            {
+            if (Session["AdminID"] == null)
+                {
+                return RedirectToAction("Login", "Account");
+                }
+
+            var enrollments = db.Enrollments
+                .Include("Student")
+                .Include("Course")
+                .OrderByDescending(e => e.EnrollmentID)
+                .ToList();
+
+            // LINQ query syntax:
+            // from e in db.Enrollments
+            // orderby e.EnrollmentID descending
+            // select e;
+            // MSSQL JOIN concept:
+            // SELECT e.*, s.*, c.*
+            // FROM dbo.Enrollments e
+            // JOIN dbo.Students s ON e.StudentID = s.StudentID
+            // JOIN dbo.Courses c ON e.CourseID = c.CourseID
+            // ORDER BY e.EnrollmentID DESC;
+
+            return View(enrollments);
+            }
         }
     }

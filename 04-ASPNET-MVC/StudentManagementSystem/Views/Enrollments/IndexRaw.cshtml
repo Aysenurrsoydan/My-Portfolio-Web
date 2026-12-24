@@ -1,7 +1,29 @@
-﻿
-@{
-    ViewBag.Title = "IndexRaw";
-}
+﻿@model IEnumerable<StudentManagementSystem.Models.Db.Enrollment>
 
-<h2>IndexRaw</h2>
+<h2>Raw Enrollments (No JOIN)</h2>
 
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>StudentID</th>
+            <th>CourseID</th>
+            <th>Months</th>
+            <th>Address</th>
+            <th>Scholarship</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+            {
+            <tr>
+                <td>@e.EnrollmentID</td>
+                <td>@e.StudentID</td>
+                <td>@e.CourseID</td>
+                <td>@e.Months</td>
+                <td>@e.Address</td>
+                <td>@e.IsScholarship</td>
+            </tr>
+            }
+    </tbody>
+</table>

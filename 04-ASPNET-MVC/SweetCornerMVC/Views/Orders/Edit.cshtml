@@ -1,47 +1,53 @@
-﻿@model SweetCornerMVC.Models.Order
+﻿@model SweetCornerMVC.Models.Entity.Order
+
+@{
+    ViewBag.Title = "Edit Order";
+}
 
 <h2>Edit Order #@Model.OrderID</h2>
 
 @using (Html.BeginForm("Edit", "Orders", FormMethod.Post))
-{
+    {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.OrderID)
-    @Html.HiddenFor(m => m.CustomerID)
 
-    @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+    @Html.ValidationSummary(false, "Please correct the following:", new { @class = "text-danger" })
 
-    <div class="form-group">
-        @Html.LabelFor(m => m.CustomerName)
-        @Html.TextBoxFor(m => m.CustomerName, new { @class = "form-control" })
-        @Html.ValidationMessageFor(m => m.CustomerName, "", new { @class = "text-danger" })
+    <div class="form-group mb-3">
+        <label for="CustomerID">Customer</label>
+        @Html.DropDownListFor(m => m.CustomerID,
+            (SelectList)ViewBag.CustomerID,
+            "Select a customer",
+            new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.CustomerID, "", new { @class = "text-danger" })
     </div>
 
-    <div class="form-group">
-        @Html.LabelFor(m => m.ProductName)
-        @Html.DropDownListFor(m => m.ProductName,
-            new SelectList(new[] { "Chocolate Cake", "Cheesecake", "Cookie" }),
+    <div class="form-group mb-3">
+        <label for="ProductID">Product</label>
+        @Html.DropDownListFor(m => m.ProductID,
+            (SelectList)ViewBag.ProductID,
             "Select a product",
             new { @class = "form-control" })
-        @Html.ValidationMessageFor(m => m.ProductName, "", new { @class = "text-danger" })
+        @Html.ValidationMessageFor(m => m.ProductID, "", new { @class = "text-danger" })
     </div>
 
-    <div class="form-group">
+    <div class="form-group mb-3">
         @Html.LabelFor(m => m.Quantity)
         @Html.TextBoxFor(m => m.Quantity, new { type = "number", @class = "form-control" })
         @Html.ValidationMessageFor(m => m.Quantity, "", new { @class = "text-danger" })
     </div>
 
-    <div class="form-group">
+    <div class="form-group mb-3">
         @Html.LabelFor(m => m.Address)
         @Html.TextAreaFor(m => m.Address, new { @class = "form-control", rows = 3 })
         @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
     </div>
 
-    <div class="checkbox">
-        @Html.CheckBoxFor(m => m.IsGift)
-        <label for="IsGift">Gift wrap</label>
+    <div class="form-check mb-3">
+        @Html.CheckBoxFor(m => m.IsGift, new { @class = "form-check-input" })
+        <label class="form-check-label" for="IsGift">Gift wrap</label>
     </div>
 
     <button type="submit" class="btn btn-success">Save Changes</button>
     @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-secondary" })
-}
+    }

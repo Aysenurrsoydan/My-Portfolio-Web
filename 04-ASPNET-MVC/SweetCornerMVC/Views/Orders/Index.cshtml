@@ -1,6 +1,10 @@
-﻿@model IEnumerable<SweetCornerMVC.Models.Order>
+﻿@model IEnumerable<SweetCornerMVC.Models.Entity.Order>
 
-<h2>Orders</h2>
+@{
+    ViewBag.Title = "Orders";
+}
+
+<h2>Orders (Database)</h2>
 
 <p>
     @Html.ActionLink("New Order", "Create", null, new { @class = "btn btn-primary" })
@@ -10,29 +14,35 @@
     <thead>
         <tr>
             <th>#</th>
-            <th>Customer ID</th>
             <th>Customer</th>
             <th>Product</th>
             <th>Qty</th>
+            <th>Unit Price</th>
+            <th>Total</th>
             <th>Address</th>
+            <th>Gift</th>
+            <th>Date</th>
             <th>Actions</th>
         </tr>
     </thead>
     <tbody>
         @foreach (var item in Model)
-        {
+            {
             <tr>
                 <td>@item.OrderID</td>
-                <td>@item.CustomerID</td>
-                <td>@item.CustomerName</td>
-                <td>@item.ProductName</td>
+                <td>@item.Customer.FullName</td>
+                <td>@item.Product.Name</td>
                 <td>@item.Quantity</td>
+                <td>@item.Product.Price.ToString("0.00") TL</td>
+                <td>@((item.Product.Price * item.Quantity).ToString("0.00")) TL</td>
                 <td>@item.Address</td>
+                <td>@(item.IsGift ? "Yes" : "No")</td>
+                <td>@item.OrderDate.ToString("dd.MM.yyyy")</td>
                 <td>
                     @Html.ActionLink("Edit", "Edit", new { id = item.OrderID }, new { @class = "btn btn-warning btn-sm" })
                     @Html.ActionLink("Delete", "Delete", new { id = item.OrderID }, new { @class = "btn btn-danger btn-sm" })
                 </td>
             </tr>
-        }
+            }
     </tbody>
 </table>
