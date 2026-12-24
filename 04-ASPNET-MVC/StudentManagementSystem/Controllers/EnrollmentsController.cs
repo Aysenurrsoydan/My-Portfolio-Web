@@ -1,110 +1,37 @@
-﻿using System.Collections.Generic;
+﻿using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
-using StudentManagementSystem.Models;
+using StudentManagementSystem.Models.Db;
 
 namespace StudentManagementSystem.Controllers
     {
     public class EnrollmentsController : Controller
         {
-        private static readonly List<Enrollment> Enrollments =
-            new List<Enrollment>();
-
-        private static int nextEnrollmentId = 1;
+        private readonly StudentManagementEntities db =
+            new StudentManagementEntities();
 
         [HttpGet]
-        public ActionResult Index()
+        public ActionResult IndexRaw()
             {
-            return View(Enrollments
-                .OrderBy(e => e.EnrollmentID).ToList());
-            }
-
-        [HttpGet]
-        public ActionResult Create()
-            {
-            return View(new Enrollment { StudentID = 101 });
-            }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create(Enrollment enrollment)
-            {
-            if (!ModelState.IsValid)
+            if (Session["AdminID"] == null)
                 {
-                return View(enrollment);
+                return RedirectToAction("Login", "Account");
                 }
 
-            enrollment.EnrollmentID = nextEnrollmentId++;
-            Enrollments.Add(enrollment);
-            return RedirectToAction("Index");
+            var enrollments = db.Enrollments
+                .OrderBy(e => e.EnrollmentID)
+                .ToList();
+
+            // LINQ query syntax:
+            // from e in db.Enrollments
+            // orderby e.EnrollmentID
+            // select e;
+            // MSSQL equivalent:
+            // SELECT *
+            // FROM dbo.Enrollments
+            // ORDER BY EnrollmentID;
+
+            return View(enrollments);
             }
-
-        [HttpGet]
-        public ActionResult Edit(int id)
-            {
-            var enrollment = Enrollments.FirstOrDefault(
-                e => e.EnrollmentID == id);
-            if (enrollment == null)
-                {
-                return HttpNotFound();
-                }
-
-            return View(enrollment);
-            }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(Enrollment updated)
-            {
-            if (!ModelState.IsValid)
-                {
-                return View(updated);
-                }
-
-            var current = Enrollments.FirstOrDefault(
-                e => e.EnrollmentID == updated.EnrollmentID);
-            if (current == null)
-                {
-                return HttpNotFound();
-                }
-
-            current.StudentName = updated.StudentName;
-            current.CourseName = updated.CourseName;
-            current.Months = updated.Months;
-            current.Address = updated.Address;
-            current.IsScholarship = updated.IsScholarship;
-
-            return RedirectToAction("Index");
-            }
-
-        [HttpGet]
-        public ActionResult Delete(int id)
-            {
-            var enrollment = Enrollments.FirstOrDefault(
-                e => e.EnrollmentID == id);
-            if (enrollment == null)
-                {
-                return HttpNotFound();
-                }
-
-            return View(enrollment);
-            }
-
-        [HttpPost]
-        [ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(int id)
-            {
-            var enrollment = Enrollments.FirstOrDefault(
-                e => e.EnrollmentID == id);
-            if (enrollment == null)
-                {
-                return HttpNotFound();
-                }
-
-            Enrollments.Remove(enrollment);
-            return RedirectToAction("Index");
-            }
-
         }
     }
