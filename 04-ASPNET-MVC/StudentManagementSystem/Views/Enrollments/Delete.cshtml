@@ -1,26 +1,28 @@
-﻿@model StudentManagementSystem.Models.Enrollment
+﻿@model StudentManagementSystem.Models.Db.Enrollment
 
-<h2>Delete Enrollment #@Model.EnrollmentID?</h2>
-<div class="alert alert-danger">
-    This action removes the enrollment from the list.
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                Delete Enrollment?
+            </div>
+            <div class="card-body">
+                <p><strong>Student:</strong> @ViewBag.StudentName</p>
+                <p><strong>Course:</strong> @ViewBag.CourseName</p>
+                <p><strong>Months:</strong> @Model.Months</p>
+
+                @using (Html.BeginForm("Delete", "Enrollments",
+                    new { id = Model.EnrollmentID },
+                    FormMethod.Post, null))
+                    {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">
+                        Yes, Delete
+                    </button>
+                    @Html.ActionLink("Cancel", "Index", null,
+                        new { @class = "btn btn-outline-secondary" })
+                    }
+            </div>
+        </div>
+    </div>
 </div>
-
-<dl class="row">
-    <dt class="col-sm-3">Student</dt>
-    <dd class="col-sm-9">@Model.StudentName</dd>
-    <dt class="col-sm-3">Course</dt>
-    <dd class="col-sm-9">@Model.CourseName</dd>
-    <dt class="col-sm-3">Months</dt>
-    <dd class="col-sm-9">@Model.Months</dd>
-</dl>
-
-@using (Html.BeginForm("Delete", "Enrollments", FormMethod.Post))
-    {
-    @Html.AntiForgeryToken()
-    @Html.Hidden("id", Model.EnrollmentID)
-    <button type="submit" class="btn btn-danger">
-        Confirm Delete
-    </button>
-    @Html.ActionLink("Cancel", "Index", null,
-        new { @class = "btn btn-outline-secondary" })
-    }
