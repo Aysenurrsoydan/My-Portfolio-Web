@@ -1,20 +1,488 @@
-﻿/* Set padding to keep content from hitting the edges */
-.body-content {
-    margin-top: 15px;
-    padding-left: 15px;
-    padding-right: 15px;
+﻿/* ===== Sweet Corner Bakery Theme ===== */
+:root {
+    --sc-cream: #FFF8F0;
+    --sc-cream-soft: #FFFDF9;
+    --sc-peach: #FDE9DC;
+    --sc-cocoa: #3B231E;
+    --sc-cocoa-light: #6B4A42;
+    --sc-berry: #C84B6E;
+    --sc-berry-dark: #A63A59;
+    --sc-caramel: #D98A4E;
+    --sc-border: #EFE1D4;
+    --sc-shadow: 0 10px 28px rgba(59, 35, 30, 0.08);
+    --sc-shadow-hover: 0 16px 36px rgba(59, 35, 30, 0.14);
 }
 
-/* Override the default bootstrap behavior where horizontal description lists 
-   will truncate terms that are too long to fit in the left column 
-*/
-.dl-horizontal dt {
-    white-space: normal;
+/* Base page style (also keeps footer pinned at the bottom) */
+html, body {
+    height: 100%;
 }
 
-/* Set width on the form input elements since they're 100% wide by default */
-input,
-select,
-textarea {
-    max-width: 280px;
+body {
+    background-color: var(--sc-cream);
+    color: var(--sc-cocoa);
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
 }
+
+.sc-main {
+    flex: 1 0 auto;
+}
+
+/* Elegant serif headings */
+h1, h2, h3, h4, .sc-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--sc-cocoa);
+    font-weight: 700;
+}
+
+/* ===== Navbar ===== */
+.sc-navbar {
+    background-color: var(--sc-cocoa);
+    box-shadow: 0 4px 16px rgba(59, 35, 30, 0.18);
+    padding: 0.75rem 0;
+}
+
+.sc-navbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.sc-brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--sc-cream) !important;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+}
+
+    .sc-brand:hover {
+        color: var(--sc-peach) !important;
+    }
+
+.sc-nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.sc-nav-link {
+    color: rgba(255, 248, 240, 0.92);
+    text-decoration: none;
+    font-size: 0.93rem;
+    font-weight: 500;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+}
+
+    .sc-nav-link:hover {
+        background-color: rgba(255, 248, 240, 0.14);
+        color: #FFFFFF;
+    }
+
+.sc-nav-accent {
+    color: #FFD1A9;
+}
+
+.sc-nav-greeting {
+    color: rgba(255, 248, 240, 0.78);
+    font-size: 0.85rem;
+    padding: 0 0.5rem;
+    white-space: nowrap;
+}
+
+.sc-cart-pill {
+    background-color: var(--sc-berry);
+    color: #FFFFFF !important;
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+}
+
+    .sc-cart-pill:hover {
+        background-color: var(--sc-berry-dark);
+        transform: translateY(-1px);
+    }
+
+/* ===== Buttons ===== */
+.sc-btn-primary {
+    display: inline-block;
+    background-color: var(--sc-berry);
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 999px;
+    padding: 0.65rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 16px rgba(200, 75, 110, 0.25);
+}
+
+    .sc-btn-primary:hover {
+        background-color: var(--sc-berry-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(200, 75, 110, 0.35);
+    }
+
+.sc-btn-outline {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--sc-cocoa) !important;
+    border: 2px solid var(--sc-cocoa);
+    border-radius: 999px;
+    padding: 0.55rem 1.35rem;
+    font-weight: 600;
+    font-size: 0.93rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .sc-btn-outline:hover {
+        background-color: var(--sc-cocoa);
+        color: #FFFFFF !important;
+    }
+
+.sc-btn-light-outline {
+    display: inline-block;
+    background-color: rgba(255, 248, 240, 0.14);
+    color: #FFFFFF !important;
+    border: 2px solid rgba(255, 248, 240, 0.85);
+    border-radius: 999px;
+    padding: 0.6rem 1.45rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .sc-btn-light-outline:hover {
+        background-color: #FFFFFF;
+        color: var(--sc-cocoa) !important;
+    }
+
+/* ===== Home Hero Banner ===== */
+.sc-hero {
+    position: relative;
+    border-radius: 26px;
+    overflow: hidden;
+    padding: 5.5rem 2.5rem;
+    color: #FFFFFF;
+    text-align: center;
+    background-color: #5C332B;
+    /* Falls back gracefully to warm cocoa-berry gradient if hero-bakery.jpg is not added yet */
+    background-image: linear-gradient(125deg, rgba(59, 35, 30, 0.80) 0%, rgba(166, 58, 89, 0.55) 100%), url('Images/hero-bakery.jpg');
+    background-size: cover;
+    background-position: center;
+    box-shadow: var(--sc-shadow-hover);
+    margin-bottom: 3rem;
+}
+
+.sc-hero-tag {
+    display: inline-block;
+    background-color: rgba(255, 248, 240, 0.22);
+    border: 1px solid rgba(255, 248, 240, 0.45);
+    color: #FFF8F0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+}
+
+.sc-hero h1 {
+    color: #FFFFFF;
+    font-size: 3rem;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.sc-hero p {
+    color: rgba(255, 248, 240, 0.94);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+}
+
+/* ===== Home Feature Strip & Category Cards ===== */
+.sc-feature-box {
+    background-color: var(--sc-cream-soft);
+    border: 1px solid var(--sc-border);
+    border-radius: 20px;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 4px 16px rgba(59, 35, 30, 0.04);
+}
+
+.sc-feature-icon {
+    font-size: 2rem;
+    margin-bottom: 0.65rem;
+}
+
+.sc-feature-box h5 {
+    font-weight: 600;
+    color: var(--sc-cocoa);
+    margin-bottom: 0.35rem;
+}
+
+.sc-feature-box p {
+    color: var(--sc-cocoa-light);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.sc-cat-card {
+    display: block;
+    text-decoration: none;
+    border-radius: 22px;
+    padding: 2.25rem 1.5rem;
+    text-align: center;
+    color: var(--sc-cocoa);
+    border: 1px solid var(--sc-border);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: var(--sc-shadow);
+    height: 100%;
+}
+
+    .sc-cat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--sc-shadow-hover);
+        color: var(--sc-cocoa);
+    }
+
+.sc-cat-cake {
+    background: linear-gradient(145deg, #FFE4EC, #FFF3E8);
+}
+
+.sc-cat-bakery {
+    background: linear-gradient(145deg, #FCE4C8, #FFF5E6);
+}
+
+.sc-cat-gift {
+    background: linear-gradient(145deg, #F3E0F5, #FDEAF1);
+}
+
+.sc-cat-emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.sc-cta-strip {
+    background: linear-gradient(135deg, #FDE9DC, #FADBE5);
+    border: 1px solid var(--sc-border);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    margin-top: 3rem;
+}
+
+/* ===== General Cards (also softens Login / Register / Cart) ===== */
+.card {
+    border-radius: 18px;
+    border-color: var(--sc-border);
+    box-shadow: var(--sc-shadow);
+}
+
+/* ===== Menu Header & Filter Bar ===== */
+.sc-page-header {
+    background: linear-gradient(135deg, #FDE9DC, #FCE3EB);
+    border: 1px solid var(--sc-border);
+    border-radius: 22px;
+    padding: 2rem 1.75rem;
+    margin-bottom: 1.75rem;
+    text-align: center;
+}
+
+    .sc-page-header h2 {
+        margin-bottom: 0.35rem;
+        font-size: 2.25rem;
+    }
+
+    .sc-page-header p {
+        color: var(--sc-cocoa-light);
+        margin: 0;
+    }
+
+.sc-filter-bar {
+    background-color: var(--sc-cream-soft);
+    border: 1px solid var(--sc-border);
+    border-radius: 20px;
+    padding: 1.25rem;
+    box-shadow: 0 6px 20px rgba(59, 35, 30, 0.05);
+    margin-bottom: 1.5rem;
+}
+
+    .sc-filter-bar .form-control {
+        border-radius: 12px;
+        border-color: var(--sc-border);
+        background-color: #FFFFFF;
+    }
+
+/* ===== Product Cards ===== */
+.sc-product-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--sc-border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--sc-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+    .sc-product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--sc-shadow-hover);
+    }
+
+.sc-product-img-wrap {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #FCE4D6, #FADCE6);
+}
+
+.sc-product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    display: block;
+}
+
+.sc-product-card:hover .sc-product-img {
+    transform: scale(1.07);
+}
+
+.sc-img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--sc-cocoa-light);
+    background: linear-gradient(145deg, #FCE8D8, #FDE2EB);
+}
+
+.sc-img-placeholder-icon {
+    font-size: 3.2rem;
+    margin-bottom: 0.35rem;
+}
+
+.sc-badge-float {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: rgba(255, 248, 240, 0.94);
+    color: var(--sc-berry-dark);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(59, 35, 30, 0.14);
+}
+
+.sc-price {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--sc-berry-dark);
+}
+
+.sc-stock-pill {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+}
+
+.sc-stock-ok {
+    background-color: #E7F5EC;
+    color: #216E43;
+}
+
+.sc-stock-low {
+    background-color: #FFF1DC;
+    color: #9A5400;
+}
+
+.sc-stock-out {
+    background-color: #FBE4E6;
+    color: #A02634;
+}
+
+/* ===== Product Details ===== */
+.sc-detail-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--sc-border);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: var(--sc-shadow-hover);
+}
+
+.sc-detail-img {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    max-height: 440px;
+    object-fit: cover;
+    display: block;
+}
+
+.sc-detail-cat {
+    display: inline-block;
+    background-color: var(--sc-peach);
+    color: var(--sc-berry-dark);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+}
+
+/* ===== Footer ===== */
+.sc-footer {
+    background-color: var(--sc-cocoa);
+    color: rgba(255, 248, 240, 0.85);
+    padding: 2rem 0;
+    margin-top: 4rem;
+    font-size: 0.9rem;
+}
+
+    .sc-footer strong {
+        color: #FFFFFF;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.15rem;
+    }
+
+    .sc-footer a {
+        color: #FFD1A9;
+        text-decoration: none;
+    }
+
+        .sc-footer a:hover {
+            text-decoration: underline;
+        }

@@ -130,7 +130,7 @@
           <Property Name="Category" Type="String" Nullable="false" MaxLength="40" />
           <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
           <Property Name="Stock" Type="Int32" Nullable="false" />
-          <Property Name="ImagePath" Type="String" Nullable="true" MaxLength="250" />
+          <Property Name="ImagePath" Type="String" Nullable="false" MaxLength="250" />
           <NavigationProperty Name="Orders" Relationship="SweetCornerModel.ProductOrder" FromRole="Product" ToRole="Order" />
         </EntityType>
         <EntityType Name="Order">

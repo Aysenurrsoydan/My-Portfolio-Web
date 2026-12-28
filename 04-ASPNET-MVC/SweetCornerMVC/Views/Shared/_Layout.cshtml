@@ -1,26 +1,88 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var cartList = Session["Cart"] as System.Collections.Generic.List<int>;
+    int cartCount = cartList != null ? cartList.Count : 0;
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewBag.Title - Sweet Corner</title>
-    <link rel="stylesheet" href="@Url.Content("~/Content/bootstrap.min.css")" />
-    <link rel="stylesheet" href="@Url.Content("~/Content/Site.css")" />
+    <title>@ViewBag.Title - Sweet Corner Bakery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="@Url.Content("~/Content/bootstrap.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/site.css")?v=2" />
 </head>
 <body>
-    <nav class="navbar navbar-expand navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="@Url.Action("Index", "Home")">Sweet Corner</a>
-            <div class="navbar-nav">
-                <a class="nav-link" href="@Url.Action("Index", "Home")">Home</a>
-                <a class="nav-link" href="@Url.Action("Index", "Products")">Menu</a>
-                <a class="nav-link" href="@Url.Action("Create", "Orders")">Orders</a>
+    <nav class="sc-navbar">
+        <div class="container sc-navbar-inner">
+            <a class="sc-brand" href="@Url.Action("Index", "Home")">
+                🧁 Sweet Corner
+            </a>
+
+            <div class="sc-nav-group">
+                <a class="sc-nav-link" href="@Url.Action("Index", "Home")">Home</a>
+                <a class="sc-nav-link" href="@Url.Action("Index", "Products")">Menu</a>
+
+                @if (Session["AdminID"] != null)
+                    {
+                    <a class="sc-nav-link sc-nav-accent" href="@Url.Action("Index", "Orders")">Orders (Admin)</a>
+                    }
+                else if (Session["CustomerID"] != null)
+                    {
+                    <a class="sc-nav-link" href="@Url.Action("MyOrders", "Cart")">My Orders</a>
+                    }
+            </div>
+
+            <div class="sc-nav-group">
+                @if (Session["AdminID"] != null)
+                    {
+                    <span class="sc-nav-greeting">Admin: @Session["AdminName"]</span>
+                    <a class="sc-nav-link" href="@Url.Action("Logout", "Account")">Logout</a>
+                    }
+                else
+                    {
+                    <a class="sc-cart-pill" href="@Url.Action("Index", "Cart")">
+                        🛒 Cart (@cartCount)
+                    </a>
+
+                    if (Session["CustomerID"] != null)
+                        {
+                        <span class="sc-nav-greeting">Hello, @Session["CustomerName"]</span>
+                        <a class="sc-nav-link" href="@Url.Action("Logout", "Account")">Logout</a>
+                        }
+                    else
+                        {
+                        <a class="sc-nav-link" href="@Url.Action("Login", "Account")">Login</a>
+                        <a class="sc-nav-link" href="@Url.Action("Register", "Account")">Register</a>
+                        <a class="sc-nav-link sc-nav-accent" href="@Url.Action("AdminLogin", "Account")">Admin</a>
+                        }
+                    }
             </div>
         </div>
     </nav>
 
-    <main class="container py-4">
+    <main class="container py-4 sc-main">
         @RenderBody()
     </main>
+
+    <footer class="sc-footer">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <strong>🧁 Sweet Corner Bakery</strong>
+                <div class="small mt-1">Handcrafted cakes, warm cookies and gift boxes baked fresh daily in Adana.</div>
+            </div>
+            <div class="small text-md-end">
+                <div>Open daily: 08:30 – 21:00</div>
+                <div class="mt-1">
+                    <a href="@Url.Action("Index", "Products")">Explore Menu</a> ·
+                    <a href="@Url.Action("Register", "Account")">Join Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

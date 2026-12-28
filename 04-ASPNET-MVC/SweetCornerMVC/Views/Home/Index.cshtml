@@ -1,14 +1,100 @@
-﻿<div class="container py-4">
-    <div class="card shadow-sm">
-        <div class="card-body text-center">
-            <h1>@ViewBag.Title</h1>
-            <p class="lead">@ViewBag.Subtitle</p>
-            <a href="@Url.Action("Index", "Products")" class="btn btn-primary me-2">
-                View Menu
+﻿@{
+    ViewBag.Title = "Fresh Artisan Bakery";
+}
+
+<!-- Hero Banner -->
+<section class="sc-hero">
+    <span class="sc-hero-tag">Baked Fresh Every Morning · Adana</span>
+    <h1>Warm Moments,<br />Handcrafted Daily</h1>
+    <p>
+        Discover rich chocolate cakes, creamy cheesecakes, buttery cookies and
+        curated macaron gift boxes made with love at Sweet Corner.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="@Url.Action("Index", "Products")" class="sc-btn-primary">
+            Explore Our Menu
+        </a>
+        @if (Session["CustomerID"] == null && Session["AdminID"] == null)
+            {
+            <a href="@Url.Action("Register", "Account")" class="sc-btn-light-outline">
+                Create Account
             </a>
-            <a href="@Url.Action("Create", "Orders")" class="btn btn-success">
-                Place Order
+            }
+        else if (Session["CustomerID"] != null)
+            {
+            <a href="@Url.Action("MyOrders", "Cart")" class="sc-btn-light-outline">
+                View My Orders
+            </a>
+            }
+    </div>
+</section>
+
+<!-- Why Sweet Corner Strip -->
+<section class="row g-3 mb-5">
+    <div class="col-md-4">
+        <div class="sc-feature-box">
+            <div class="sc-feature-icon">🥐</div>
+            <h5>Freshly Baked Daily</h5>
+            <p>Small-batch cakes and cookies pulled straight from the oven every morning.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="sc-feature-box">
+            <div class="sc-feature-icon">🍫</div>
+            <h5>Quality Ingredients</h5>
+            <p>Real butter, Belgian cocoa and fresh cream with zero shortcuts.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="sc-feature-box">
+            <div class="sc-feature-icon">🎁</div>
+            <h5>Gift-Ready Packaging</h5>
+            <p>Add a gift wrap note at checkout for birthdays and sweet surprises.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Shop by Category (Links straight into Week 11 filtering!) -->
+<section class="mb-4">
+    <div class="text-center mb-4">
+        <h2>Shop by Category</h2>
+        <p class="text-muted">Jump right into your favorite sweet treat</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <a href="@Url.Action("Index", "Products", new { category = "Cake" })" class="sc-cat-card sc-cat-cake">
+                <span class="sc-cat-emoji">🎂</span>
+                <h3>Cakes</h3>
+                <p class="text-muted mb-0">Rich layered cakes &amp; creamy cheesecakes</p>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="@Url.Action("Index", "Products", new { category = "Bakery" })" class="sc-cat-card sc-cat-bakery">
+                <span class="sc-cat-emoji">🍪</span>
+                <h3>Bakery</h3>
+                <p class="text-muted mb-0">Golden cookies &amp; everyday treats</p>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="@Url.Action("Index", "Products", new { category = "Gift Box" })" class="sc-cat-card sc-cat-gift">
+                <span class="sc-cat-emoji">🎀</span>
+                <h3>Gift Boxes</h3>
+                <p class="text-muted mb-0">Colorful macaron boxes made for sharing</p>
             </a>
         </div>
     </div>
-</div>
+</section>
+
+<!-- Bottom Call to Action -->
+<section class="sc-cta-strip">
+    <h2>Craving Something Sweet?</h2>
+    <p class="text-muted mb-4">
+        Browse the full menu, fill your cart and order in seconds.
+    </p>
+    <a href="@Url.Action("Index", "Products")" class="sc-btn-primary">
+        Order Now
+    </a>
+</section>

@@ -8,8 +8,13 @@ namespace SweetCornerMVC.Controllers
     {
     public class OrdersController : Controller
         {
-        // Opens connection to SweetCornerDB.mdf via Entity Framework 6
         private readonly SweetCornerEntities db = new SweetCornerEntities();
+
+        // Helper: allows access only when an Admin is logged in
+        private bool IsAdmin()
+            {
+            return Session["AdminID"] != null;
+            }
 
         // Helper: loads Customer and Product dropdown lists from the database
         private void LoadDropdowns(int? selectedCustomerId = null, int? selectedProductId = null)
@@ -26,10 +31,15 @@ namespace SweetCornerMVC.Controllers
             ViewBag.ProductID = new SelectList(products, "ProductID", "Name", selectedProductId);
             }
 
-        // GET: /Orders/Index -> Lists all orders with joined Customer and Product details
+        // GET: /Orders/Index -> Admin-only list of all orders
         [HttpGet]
         public ActionResult Index()
             {
+            if (!IsAdmin())
+                {
+                return RedirectToAction("AdminLogin", "Account");
+                }
+
             var orders = db.OrderSet
                 .Include(o => o.Customer)
                 .Include(o => o.Product)
@@ -39,19 +49,29 @@ namespace SweetCornerMVC.Controllers
             return View(orders);
             }
 
-        // GET: /Orders/Create -> Opens the empty order form with database dropdowns
+        // GET: /Orders/Create
         [HttpGet]
         public ActionResult Create()
             {
+            if (!IsAdmin())
+                {
+                return RedirectToAction("AdminLogin", "Account");
+                }
+
             LoadDropdowns();
             return View(new Order());
             }
 
-        // POST: /Orders/Create -> Validates and inserts a new order into LocalDB
+        // POST: /Orders/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(Order order)
             {
+            if (!IsAdmin())
+                {
+                return RedirectToAction("AdminLogin", "Account");
+                }
+
             if (order.Quantity < 1 || order.Quantity > 20)
                 {
                 ModelState.AddModelError("Quantity", "Enter a quantity between 1 and 20.");
@@ -75,11 +95,21 @@ namespace SweetCornerMVC.Controllers
             return RedirectToAction("Index");
             }
 
-        // GET: /Orders/Edit/1 -> Loads one order from the database into the Edit form
+        // GET: /Orders/Edit/1
         [HttpGet]
-        public ActionResult Edit(int id)
+        public ActionResult Edit(int? id)
             {
-            var order = db.OrderSet.Find(id);
+            if (!IsAdmin())
+                {
+                return RedirectToAction("AdminLogin", "Account");
+                }
+
+            if (id == null)
+                {
+                return RedirectToAction("Index");
+                }
+
+            var order = db.OrderSet.Find(id.Value);
             if (order == null)
                 {
                 return HttpNotFound();
@@ -89,11 +119,16 @@ namespace SweetCornerMVC.Controllers
             return View(order);
             }
 
-        // POST: /Orders/Edit -> Updates editable columns and saves changes to LocalDB
+        // POST: /Orders/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(Order updated)
             {
+            if (!IsAdmin())
+                {
+                return RedirectToAction("AdminLogin", "Account");
+                }
+
             if (updated.Quantity < 1 || updated.Quantity > 20)
                 {
                 ModelState.AddModelError("Quantity", "Enter a quantity between 1 and 20.");
@@ -127,14 +162,24 @@ namespace SweetCornerMVC.Controllers
             return RedirectToAction("Index");
             }
 
-        // GET: /Orders/Delete/1 -> Shows confirmation page with Customer and Product names
+        // GET: /Orders/Delete/1
         [HttpGet]
-        public ActionResult Delete(int id)
+        public ActionResult Delete(int? id)
             {
+            if (!IsAdmin())
+                {
+                return RedirectToAction("AdminLogin", "Account");
+                }
+
+            if (id == null)
+                {
+                return RedirectToAction("Index");
+                }
+
             var order = db.OrderSet
                 .Include(o => o.Customer)
                 .Include(o => o.Product)
-                .FirstOrDefault(o => o.OrderID == id);
+                .FirstOrDefault(o => o.OrderID == id.Value);
 
             if (order == null)
                 {
@@ -144,12 +189,17 @@ namespace SweetCornerMVC.Controllers
             return View(order);
             }
 
-        // POST: /Orders/Delete/1 -> Deletes the selected order from LocalDB
+        // POST: /Orders/Delete/1
         [HttpPost]
         [ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
             {
+            if (!IsAdmin())
+                {
+                return RedirectToAction("AdminLogin", "Account");
+                }
+
             var order = db.OrderSet.Find(id);
             if (order == null)
                 {
@@ -162,7 +212,6 @@ namespace SweetCornerMVC.Controllers
             return RedirectToAction("Index");
             }
 
-        // Closes database connection when the request ends
         protected override void Dispose(bool disposing)
             {
             if (disposing)

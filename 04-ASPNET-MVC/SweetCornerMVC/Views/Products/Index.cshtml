@@ -1,24 +1,111 @@
-﻿@model List<SweetCornerMVC.Models.Product>
+﻿@model IEnumerable<SweetCornerMVC.Models.Entity.Product>
 
 @{
     ViewBag.Title = "Bakery Menu";
+    string currentSort = ViewBag.CurrentSort as string ?? "name";
 }
 
-<h2 class="mb-3">@ViewBag.Title</h2>
-<p class="text-muted">Total products: @Model.Count</p>
-
-<div class="row g-3">
-    @foreach (var p in Model)
-    {
-        <div class="col-md-4">
-            <div class="card p-3 shadow-sm">
-                <h5>@p.Name</h5>
-                <p class="text-success fw-bold">@p.Price.ToString("0.00") TL</p>
-                <a class="btn btn-outline-primary"
-                   href="@Url.Action("Details", "Products", new { id = p.Id })">
-                    View Details
-                </a>
-            </div>
-        </div>
-    }
+<div class="sc-page-header">
+    <h2>Our Fresh Menu</h2>
+    <p>Filter by category, search your favorite dessert or sort by price.</p>
 </div>
+
+@using (Html.BeginForm("Index", "Products", FormMethod.Get, new { @class = "sc-filter-bar" }))
+    {
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label for="search" class="form-label fw-semibold small">Search</label>
+            <input type="text"
+                   id="search"
+                   name="search"
+                   value="@ViewBag.CurrentSearch"
+                   class="form-control"
+                   placeholder="e.g. Cake, Cookie..." />
+        </div>
+
+        <div class="col-md-3">
+            <label for="category" class="form-label fw-semibold small">Category</label>
+            @Html.DropDownList("category",
+                (SelectList)ViewBag.Categories,
+                "All Categories",
+                new { @class = "form-control" })
+        </div>
+
+        <div class="col-md-3">
+            <label for="sort" class="form-label fw-semibold small">Sort By</label>
+            <select id="sort" name="sort" class="form-control">
+                <option value="name" selected="@(currentSort == "name")">Name (A - Z)</option>
+                <option value="price_asc" selected="@(currentSort == "price_asc")">Price (Low to High)</option>
+                <option value="price_desc" selected="@(currentSort == "price_desc")">Price (High to Low)</option>
+            </select>
+        </div>
+
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="sc-btn-primary w-100 py-2 px-3">Apply</button>
+            <a href="@Url.Action("Index", "Products")" class="sc-btn-outline py-2 px-3">Clear</a>
+        </div>
+    </div>
+    }
+
+<p class="text-muted small mb-3">Showing @Model.Count() delicious treat(s)</p>
+
+@if (!Model.Any())
+    {
+    <div class="alert alert-warning rounded-4">
+        No products found matching your search. Try clearing the filters!
+    </div>
+    }
+else
+    {
+    <div class="row g-4">
+        @foreach (var item in Model)
+            {
+            <div class="col-md-6 col-lg-4">
+                <div class="sc-product-card">
+                    <div class="sc-product-img-wrap">
+                        @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                            {
+                            <img src="@Url.Content(item.ImagePath)"
+                                 alt="@item.Name"
+                                 class="sc-product-img" />
+                            }
+                        else
+                            {
+                            <div class="sc-img-placeholder">
+                                <span class="sc-img-placeholder-icon">🧁</span>
+                                <span class="small fw-semibold">Freshly Baked</span>
+                            </div>
+                            }
+                        <span class="sc-badge-float">@item.Category</span>
+                    </div>
+
+                    <div class="p-3 d-flex flex-column flex-grow-1">
+                        <h4 class="mb-2">@item.Name</h4>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="sc-price">@item.Price.ToString("0.00") TL</span>
+
+                            @if (item.Stock == 0)
+                                {
+                                <span class="sc-stock-pill sc-stock-out">Out of Stock</span>
+                                }
+                            else if (item.Stock <= 5)
+                                {
+                                <span class="sc-stock-pill sc-stock-low">Only @item.Stock left</span>
+                                }
+                            else
+                                {
+                                <span class="sc-stock-pill sc-stock-ok">@item.Stock in stock</span>
+                                }
+                        </div>
+
+                        <a href="@Url.Action("Details", "Products", new { id = item.ProductID })"
+                           class="sc-btn-outline text-center mt-auto">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            }
+    </div>
+    }
