@@ -57,6 +57,7 @@
     <Property Name="Address" Type="nvarchar" Nullable="false" MaxLength="200" />
     <Property Name="IsGift" Type="bit" Nullable="false" />
     <Property Name="OrderDate" Type="datetime" Nullable="false" />
+	<Property Name="Status" Type="nvarchar" Nullable="false" MaxLength="20" />
     <Property Name="CustomerID" Type="int" Nullable="false" />
     <Property Name="ProductID" Type="int" Nullable="false" />
   </EntityType>
@@ -142,6 +143,7 @@
           <Property Name="Address" Type="String" Nullable="false" MaxLength="200" />
           <Property Name="IsGift" Type="Boolean" Nullable="false" />
           <Property Name="OrderDate" Type="DateTime" Nullable="false" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="20" />
           <NavigationProperty Name="Customer" Relationship="SweetCornerModel.CustomerOrder" FromRole="Order" ToRole="Customer" />
           <Property Name="CustomerID" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Product" Relationship="SweetCornerModel.ProductOrder" FromRole="Order" ToRole="Product" />
@@ -217,6 +219,7 @@
           <ScalarProperty Name="Address" ColumnName="Address" />
           <ScalarProperty Name="IsGift" ColumnName="IsGift" />
           <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
           <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
           <ScalarProperty Name="ProductID" ColumnName="ProductID" />
         </MappingFragment>

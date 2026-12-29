@@ -188,7 +188,8 @@ namespace SweetCornerMVC.Controllers
                     Quantity = quantity,
                     Address = deliveryAddress,
                     IsGift = isGift,
-                    OrderDate = DateTime.Now
+                    OrderDate = DateTime.Now,
+                    Status = "Pending"
                     };
 
                 db.OrderSet.Add(order);

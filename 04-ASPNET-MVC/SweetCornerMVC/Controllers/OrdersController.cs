@@ -3,6 +3,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
 using SweetCornerMVC.Models.Entity;
+using SweetCornerMVC.ViewModels;
 
 namespace SweetCornerMVC.Controllers
     {
@@ -10,13 +11,17 @@ namespace SweetCornerMVC.Controllers
         {
         private readonly SweetCornerEntities db = new SweetCornerEntities();
 
+        // Allowed lifecycle values for order status
+        private static readonly string[] AllowedStatuses =
+            { "Pending", "Preparing", "Completed", "Cancelled" };
+
         // Helper: allows access only when an Admin is logged in
         private bool IsAdmin()
             {
             return Session["AdminID"] != null;
             }
 
-        // Helper: loads Customer and Product dropdown lists from the database
+        // Helper: loads Customer and Product dropdown lists from LocalDB
         private void LoadDropdowns(int? selectedCustomerId = null, int? selectedProductId = null)
             {
             var customers = db.CustomerSet
@@ -31,7 +36,28 @@ namespace SweetCornerMVC.Controllers
             ViewBag.ProductID = new SelectList(products, "ProductID", "Name", selectedProductId);
             }
 
-        // GET: /Orders/Index -> Admin-only list of all orders
+        // GET: /Orders/Dashboard -> Admin statistics summary using Count()
+        [HttpGet]
+        public ActionResult Dashboard()
+            {
+            if (!IsAdmin())
+                {
+                return RedirectToAction("AdminLogin", "Account");
+                }
+
+            var vm = new OrderStatsViewModel
+                {
+                TotalOrders = db.OrderSet.Count(),
+                PendingOrders = db.OrderSet.Count(o => o.Status == "Pending"),
+                PreparingOrders = db.OrderSet.Count(o => o.Status == "Preparing"),
+                CompletedOrders = db.OrderSet.Count(o => o.Status == "Completed"),
+                CancelledOrders = db.OrderSet.Count(o => o.Status == "Cancelled")
+                };
+
+            return View(vm);
+            }
+
+        // GET: /Orders/Index -> Projects joined data into OrderViewModel list
         [HttpGet]
         public ActionResult Index()
             {
@@ -40,13 +66,50 @@ namespace SweetCornerMVC.Controllers
                 return RedirectToAction("AdminLogin", "Account");
                 }
 
-            var orders = db.OrderSet
-                .Include(o => o.Customer)
-                .Include(o => o.Product)
+            var rows = db.OrderSet
                 .OrderByDescending(o => o.OrderID)
+                .Select(o => new OrderViewModel
+                    {
+                    OrderID = o.OrderID,
+                    CustomerName = o.Customer.FullName,
+                    ProductName = o.Product.Name,
+                    Quantity = o.Quantity,
+                    Total = o.Quantity * o.Product.Price,
+                    Status = o.Status,
+                    OrderDate = o.OrderDate
+                    })
                 .ToList();
 
-            return View(orders);
+            return View(rows);
+            }
+
+        // POST: /Orders/UpdateStatus -> Changes one order's Status and saves to LocalDB
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult UpdateStatus(int orderId, string status)
+            {
+            if (!IsAdmin())
+                {
+                return RedirectToAction("AdminLogin", "Account");
+                }
+
+            if (string.IsNullOrWhiteSpace(status) || !AllowedStatuses.Contains(status))
+                {
+                TempData["Error"] = "Please select a valid order status.";
+                return RedirectToAction("Index");
+                }
+
+            var order = db.OrderSet.Find(orderId);
+            if (order == null)
+                {
+                return HttpNotFound();
+                }
+
+            order.Status = status;
+            db.SaveChanges();
+
+            TempData["Success"] = "Order #" + order.OrderID + " updated to " + status + ".";
+            return RedirectToAction("Index");
             }
 
         // GET: /Orders/Create
@@ -62,7 +125,7 @@ namespace SweetCornerMVC.Controllers
             return View(new Order());
             }
 
-        // POST: /Orders/Create
+        // POST: /Orders/Create -> Always starts new orders with Status = "Pending"
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(Order order)
@@ -89,9 +152,11 @@ namespace SweetCornerMVC.Controllers
                 }
 
             order.OrderDate = DateTime.Now;
+            order.Status = "Pending";
             db.OrderSet.Add(order);
             db.SaveChanges();
 
+            TempData["Success"] = "New order created with Pending status.";
             return RedirectToAction("Index");
             }
 
@@ -119,7 +184,7 @@ namespace SweetCornerMVC.Controllers
             return View(order);
             }
 
-        // POST: /Orders/Edit
+        // POST: /Orders/Edit -> Keeps current Status unchanged while editing order details
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(Order updated)
@@ -159,6 +224,7 @@ namespace SweetCornerMVC.Controllers
 
             db.SaveChanges();
 
+            TempData["Success"] = "Order #" + current.OrderID + " updated.";
             return RedirectToAction("Index");
             }
 
@@ -209,6 +275,7 @@ namespace SweetCornerMVC.Controllers
             db.OrderSet.Remove(order);
             db.SaveChanges();
 
+            TempData["Success"] = "Order deleted.";
             return RedirectToAction("Index");
             }
 

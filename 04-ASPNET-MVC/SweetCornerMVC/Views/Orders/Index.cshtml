@@ -1,48 +1,91 @@
-﻿@model IEnumerable<SweetCornerMVC.Models.Entity.Order>
+﻿@model IEnumerable<SweetCornerMVC.ViewModels.OrderViewModel>
 
 @{
-    ViewBag.Title = "Orders";
+    ViewBag.Title = "Admin Orders";
+    string[] statusOptions = { "Pending", "Preparing", "Completed", "Cancelled" };
 }
 
-<h2>Orders (Database)</h2>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="mb-0">All Orders (Admin)</h2>
+    <div class="d-flex gap-2">
+        <a href="@Url.Action("Dashboard", "Orders")" class="sc-btn-outline py-2 px-3">
+            📊 Dashboard
+        </a>
+        <a href="@Url.Action("Create", "Orders")" class="sc-btn-primary py-2 px-3">
+            + New Order
+        </a>
+    </div>
+</div>
 
-<p>
-    @Html.ActionLink("New Order", "Create", null, new { @class = "btn btn-primary" })
-</p>
+@if (TempData["Success"] != null)
+    {
+    <div class="alert alert-success rounded-4">@TempData["Success"]</div>
+    }
 
-<table class="table table-striped table-bordered">
-    <thead>
-        <tr>
-            <th>#</th>
-            <th>Customer</th>
-            <th>Product</th>
-            <th>Qty</th>
-            <th>Unit Price</th>
-            <th>Total</th>
-            <th>Address</th>
-            <th>Gift</th>
-            <th>Date</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-            {
-            <tr>
-                <td>@item.OrderID</td>
-                <td>@item.Customer.FullName</td>
-                <td>@item.Product.Name</td>
-                <td>@item.Quantity</td>
-                <td>@item.Product.Price.ToString("0.00") TL</td>
-                <td>@((item.Product.Price * item.Quantity).ToString("0.00")) TL</td>
-                <td>@item.Address</td>
-                <td>@(item.IsGift ? "Yes" : "No")</td>
-                <td>@item.OrderDate.ToString("dd.MM.yyyy")</td>
-                <td>
-                    @Html.ActionLink("Edit", "Edit", new { id = item.OrderID }, new { @class = "btn btn-warning btn-sm" })
-                    @Html.ActionLink("Delete", "Delete", new { id = item.OrderID }, new { @class = "btn btn-danger btn-sm" })
-                </td>
-            </tr>
-            }
-    </tbody>
-</table>
+@if (TempData["Error"] != null)
+    {
+    <div class="alert alert-danger rounded-4">@TempData["Error"]</div>
+    }
+
+@if (!Model.Any())
+    {
+    <div class="alert alert-info rounded-4">No orders have been placed yet.</div>
+    }
+else
+    {
+    <div class="card p-2">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                        {
+                        string badgeClass = "sc-status-pending";
+                        if (item.Status == "Preparing") { badgeClass = "sc-status-preparing"; }
+                        else if (item.Status == "Completed") { badgeClass = "sc-status-completed"; }
+                        else if (item.Status == "Cancelled") { badgeClass = "sc-status-cancelled"; }
+
+                        <tr>
+                            <td class="fw-semibold">#@item.OrderID</td>
+                            <td>@item.CustomerName</td>
+                            <td>@item.ProductName</td>
+                            <td>@item.Quantity</td>
+                            <td class="fw-semibold">@item.Total.ToString("N2") TL</td>
+                            <td class="text-muted small">@item.OrderDate.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                <span class="sc-status-badge @badgeClass">@item.Status</span>
+                            </td>
+                            <td>
+                                @using (Html.BeginForm("UpdateStatus", "Orders", FormMethod.Post, new { @class = "d-flex gap-2 align-items-center" }))
+                                    {
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("orderId", item.OrderID)
+                                    @Html.DropDownList("status",
+                                        new SelectList(statusOptions, item.Status),
+                                        new { @class = "form-select form-select-sm", style = "min-width: 125px;" })
+                                    <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3">Save</button>
+                                    }
+                            </td>
+                            <td class="text-nowrap">
+                                @Html.ActionLink("Edit", "Edit", new { id = item.OrderID }, new { @class = "btn btn-warning btn-sm rounded-pill" })
+                                @Html.ActionLink("Delete", "Delete", new { id = item.OrderID }, new { @class = "btn btn-danger btn-sm rounded-pill" })
+                            </td>
+                        </tr>
+                        }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    }

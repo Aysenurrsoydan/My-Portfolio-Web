@@ -1,0 +1,56 @@
+﻿@model SweetCornerMVC.ViewModels.OrderStatsViewModel
+
+@{
+    ViewBag.Title = "Admin Dashboard";
+}
+
+<div class="sc-page-header">
+    <h2>Admin Order Dashboard</h2>
+    <p>Live overview of all Sweet Corner orders by status.</p>
+</div>
+
+<div class="row row-cols-2 row-cols-lg-5 g-3 mb-4">
+    <div class="col">
+        <div class="card p-3 text-center h-100 sc-stat-card sc-stat-total">
+            <div class="text-muted small fw-semibold">Total Orders</div>
+            <div class="sc-stat-number">@Model.TotalOrders</div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3 text-center h-100 sc-stat-card sc-stat-pending">
+            <div class="text-muted small fw-semibold">Pending</div>
+            <div class="sc-stat-number">@Model.PendingOrders</div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3 text-center h-100 sc-stat-card sc-stat-preparing">
+            <div class="text-muted small fw-semibold">Preparing</div>
+            <div class="sc-stat-number">@Model.PreparingOrders</div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3 text-center h-100 sc-stat-card sc-stat-completed">
+            <div class="text-muted small fw-semibold">Completed</div>
+            <div class="sc-stat-number">@Model.CompletedOrders</div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card p-3 text-center h-100 sc-stat-card sc-stat-cancelled">
+            <div class="text-muted small fw-semibold">Cancelled</div>
+            <div class="sc-stat-number">@Model.CancelledOrders</div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2">
+    <a href="@Url.Action("Index", "Orders")" class="sc-btn-primary">
+        All Orders →
+    </a>
+    <a href="@Url.Action("Create", "Orders")" class="sc-btn-outline">
+        + Create Manual Order
+    </a>
+</div>

@@ -29,6 +29,7 @@
 
                 @if (Session["AdminID"] != null)
                     {
+                    <a class="sc-nav-link sc-nav-accent" href="@Url.Action("Dashboard", "Orders")">Dashboard</a>
                     <a class="sc-nav-link sc-nav-accent" href="@Url.Action("Index", "Orders")">Orders (Admin)</a>
                     }
                 else if (Session["CustomerID"] != null)

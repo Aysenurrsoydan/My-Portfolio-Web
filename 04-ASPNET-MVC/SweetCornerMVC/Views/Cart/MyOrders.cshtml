@@ -4,49 +4,65 @@
     ViewBag.Title = "My Orders";
 }
 
-<h2 class="mb-3">My Orders</h2>
+<div class="sc-page-header">
+    <h2>My Orders</h2>
+    <p>Track the live status of your Sweet Corner orders.</p>
+</div>
 
 @if (TempData["Success"] != null)
     {
-    <div class="alert alert-success">@TempData["Success"]</div>
+    <div class="alert alert-success rounded-4">@TempData["Success"]</div>
     }
 
 @if (!Model.Any())
     {
-    <div class="alert alert-info">You have not placed any orders yet.</div>
-    <a href="@Url.Action("Index", "Products")" class="btn btn-primary">Browse Menu</a>
+    <div class="alert alert-info rounded-4">You have not placed any orders yet.</div>
+    <a href="@Url.Action("Index", "Products")" class="sc-btn-primary">Browse Menu</a>
     }
 else
     {
-    <table class="table table-striped table-bordered">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Product</th>
-                <th>Qty</th>
-                <th>Unit Price</th>
-                <th>Total</th>
-                <th>Address</th>
-                <th>Gift</th>
-                <th>Date</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-                {
-                <tr>
-                    <td>@item.OrderID</td>
-                    <td>@item.Product.Name</td>
-                    <td>@item.Quantity</td>
-                    <td>@item.Product.Price.ToString("0.00") TL</td>
-                    <td>@((item.Product.Price * item.Quantity).ToString("0.00")) TL</td>
-                    <td>@item.Address</td>
-                    <td>@(item.IsGift ? "Yes" : "No")</td>
-                    <td>@item.OrderDate.ToString("dd.MM.yyyy")</td>
-                </tr>
-                }
-        </tbody>
-    </table>
+    <div class="card p-2 mb-3">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                        <th>Address</th>
+                        <th>Gift</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                        {
+                        string badgeClass = "sc-status-pending";
+                        if (item.Status == "Preparing") { badgeClass = "sc-status-preparing"; }
+                        else if (item.Status == "Completed") { badgeClass = "sc-status-completed"; }
+                        else if (item.Status == "Cancelled") { badgeClass = "sc-status-cancelled"; }
 
-    <a href="@Url.Action("Index", "Products")" class="btn btn-outline-primary">Back to Menu</a>
+                        <tr>
+                            <td class="fw-semibold">#@item.OrderID</td>
+                            <td>@item.Product.Name</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.Product.Price.ToString("0.00") TL</td>
+                            <td class="fw-semibold">@((item.Product.Price * item.Quantity).ToString("0.00")) TL</td>
+                            <td>@item.Address</td>
+                            <td>@(item.IsGift ? "Yes" : "No")</td>
+                            <td class="text-muted small">@item.OrderDate.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                <span class="sc-status-badge @badgeClass">@item.Status</span>
+                            </td>
+                        </tr>
+                        }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a href="@Url.Action("Index", "Products")" class="sc-btn-outline">← Back to Menu</a>
     }

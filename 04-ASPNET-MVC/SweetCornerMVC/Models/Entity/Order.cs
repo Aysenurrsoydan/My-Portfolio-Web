@@ -19,6 +19,7 @@ namespace SweetCornerMVC.Models.Entity
         public string Address { get; set; }
         public bool IsGift { get; set; }
         public System.DateTime OrderDate { get; set; }
+        public string Status { get; set; }
         public int CustomerID { get; set; }
         public int ProductID { get; set; }
     
