@@ -1,46 +1,70 @@
 ﻿@model StudentManagementSystem.Models.Db.Enrollment
+@{
+    ViewBag.Title = "New Enrollment";
+}
 
-<h2>Create Enrollment</h2>
+<div class="row justify-content-center py-2">
+    <div class="col-lg-7">
+        <div class="card portal-card overflow-hidden">
+            <div class="card-header bg-white border-bottom py-3 px-4 d-flex align-items-center gap-2">
+                <span class="stat-icon badge-soft-primary" style="width: 38px; height: 38px; font-size: 1.1rem;">
+                    <i class="bi bi-plus-circle-fill"></i>
+                </span>
+                <div>
+                    <h4 class="fw-bold mb-0">New Enrollment</h4>
+                    <div class="small text-muted">Assign a course track and duration for @ViewBag.StudentName</div>
+                </div>
+            </div>
 
-@using (Html.BeginForm("Create", "Enrollments", FormMethod.Post))
-    {
-    @Html.AntiForgeryToken()
-    @Html.HiddenFor(m => m.StudentID)
-    @Html.ValidationSummary(false, "",
-        new { @class = "text-danger" })
+            <div class="card-body p-4">
+                @using (Html.BeginForm("Create", "Enrollments", FormMethod.Post))
+                    {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.StudentID)
+                    @Html.ValidationSummary(false, "", new { @class = "text-danger small" })
 
-    <p><strong>Student:</strong> @ViewBag.StudentName</p>
+                    <div class="alert alert-light border d-flex align-items-center gap-2 mb-3">
+                        <i class="bi bi-person-badge text-primary fs-5"></i>
+                        <span><strong>Student:</strong> @ViewBag.StudentName</span>
+                    </div>
 
-    <div class="mb-3">
-        @Html.LabelFor(m => m.CourseID, "Course")
-        @Html.DropDownListFor(m => m.CourseID,
-            (IEnumerable<SelectListItem>)ViewBag.Courses,
-            "Select a course",
-            new { @class = "form-control" })
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.CourseID, "Course Track", new { @class = "form-label fw-semibold small" })
+                        @Html.DropDownListFor(m => m.CourseID,
+                            (IEnumerable<SelectListItem>)ViewBag.Courses,
+                            "Select a course",
+                            new { @class = "form-select" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Months, "Duration (Months)", new { @class = "form-label fw-semibold small" })
+                        @Html.TextBoxFor(m => m.Months,
+                            new { @class = "form-control", type = "number", min = "1" })
+                        @Html.ValidationMessageFor(m => m.Months, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Address, "Campus / City Address", new { @class = "form-label fw-semibold small" })
+                        @Html.TextAreaFor(m => m.Address,
+                            new { @class = "form-control", rows = "3" })
+                    </div>
+
+                    <div class="form-check mb-4">
+                        @Html.CheckBoxFor(m => m.IsScholarship, new { @class = "form-check-input" })
+                        <label class="form-check-label fw-medium" for="IsScholarship">
+                            <i class="bi bi-award text-success me-1"></i>Scholarship Awarded
+                        </label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-portal rounded-pill px-4 fw-semibold">
+                            <i class="bi bi-check-lg me-1"></i>Save Enrollment
+                        </button>
+                        @Html.ActionLink("Cancel", "Index", null,
+                            new { @class = "btn btn-outline-secondary rounded-pill px-4" })
+                    </div>
+                    }
+            </div>
+        </div>
     </div>
-
-    <div class="mb-3">
-        @Html.LabelFor(m => m.Months)
-        @Html.TextBoxFor(m => m.Months,
-            new { @class = "form-control", type = "number", min = "1" })
-        @Html.ValidationMessageFor(m => m.Months,
-            "", new { @class = "text-danger" })
-    </div>
-
-    <div class="mb-3">
-        @Html.LabelFor(m => m.Address)
-        @Html.TextAreaFor(m => m.Address,
-            new { @class = "form-control", rows = "3" })
-    </div>
-
-    <div class="mb-3">
-        @Html.CheckBoxFor(m => m.IsScholarship)
-        <label for="IsScholarship">Scholarship</label>
-    </div>
-
-    <button type="submit" class="btn btn-success">
-        Save Enrollment
-    </button>
-    @Html.ActionLink("Cancel", "Index", null,
-        new { @class = "btn btn-outline-secondary" })
-    }
+</div>

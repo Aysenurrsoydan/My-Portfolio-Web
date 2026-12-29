@@ -1,34 +1,73 @@
 ﻿@model StudentManagementSystem.Models.Db.Admin
+@{
+    ViewBag.Title = "Sign In";
+}
 
-<div class="row justify-content-center mt-4">
-    <div class="col-md-5">
-        <div class="card border-primary">
-            <div class="card-header bg-primary text-white">
-                Admin Login
-            </div>
-            <div class="card-body">
-                @using (Html.BeginForm("Login", "Account", FormMethod.Post))
-                    {
-                    @Html.AntiForgeryToken()
-                    @Html.ValidationSummary(true, "",
-                        new { @class = "text-danger" })
+<div class="row justify-content-center align-items-center py-4">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card portal-card overflow-hidden">
+            <div class="row g-0">
+                <div class="col-md-5 d-none d-md-block">
+                    <div class="login-cover-wrapper">
+                        <img src="@Url.Content("~/Content/images/login-student.jpg")"
+                             alt="Students studying"
+                             class="login-cover-img" />
+                        <div class="login-cover-overlay d-flex flex-column justify-content-end p-4 text-white">
+                            <span class="badge bg-light text-dark align-self-start mb-2 rounded-pill px-3">
+                                <i class="bi bi-stars text-primary me-1"></i>Spring Term Ready
+                            </span>
+                            <h3 class="fw-bold mb-2">Track courses &amp; enrollments easily.</h3>
+                            <p class="small text-white-50 mb-0">
+                                Manage student registrations, scholarships, and learning tracks in one campus hub.
+                            </p>
+                        </div>
+                    </div>
+                </div>
 
-                    <div class="mb-3">
-                        @Html.LabelFor(m => m.Username)
-                        @Html.TextBoxFor(m => m.Username,
-                            new { @class = "form-control" })
+                <div class="col-md-7 p-4 p-lg-5 bg-white">
+                    <div class="mb-4">
+                        <div class="d-inline-flex align-items-center gap-2 text-primary fw-semibold small mb-1">
+                            <i class="bi bi-shield-lock-fill"></i>Portal Access
+                        </div>
+                        <h2 class="fw-bold mb-1">Welcome back</h2>
+                        <p class="text-muted small mb-0">
+                            Sign in with your administrator account to manage enrollments.
+                        </p>
                     </div>
 
-                    <div class="mb-3">
-                        @Html.LabelFor(m => m.Password)
-                        @Html.PasswordFor(m => m.Password,
-                            new { @class = "form-control" })
-                    </div>
+                    @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+                        {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "",
+                            new { @class = "alert alert-danger py-2 small" })
 
-                    <button type="submit" class="btn btn-primary w-100">
-                        Sign in
-                    </button>
-                    }
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Username, new { @class = "form-label fw-semibold small" })
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-person text-muted"></i>
+                                </span>
+                                @Html.TextBoxFor(m => m.Username,
+                                    new { @class = "form-control border-start-0", placeholder = "Enter username" })
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(m => m.Password, new { @class = "form-label fw-semibold small" })
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-key text-muted"></i>
+                                </span>
+                                @Html.PasswordFor(m => m.Password,
+                                    new { @class = "form-control border-start-0", placeholder = "Enter password" })
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-portal w-100 py-2 rounded-3 fw-semibold">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Sign in to Portal
+                        </button>
+                        }
+                </div>
             </div>
         </div>
     </div>

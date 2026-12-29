@@ -1,20 +1,189 @@
-﻿/* Set padding to keep content from hitting the edges */
-.body-content {
-    margin-top: 15px;
-    padding-left: 15px;
-    padding-right: 15px;
+﻿/* Student portal theme variables */
+:root {
+    --portal-primary: #4f46e5;
+    --portal-primary-dark: #3730a3;
+    --portal-accent: #0d9488;
+    --portal-bg: #f4f6fb;
+    --portal-text: #1e293b;
+    --portal-muted: #64748b;
 }
 
-/* Override the default bootstrap behavior where horizontal description lists 
-   will truncate terms that are too long to fit in the left column 
-*/
-.dl-horizontal dt {
-    white-space: normal;
+body {
+    background-color: var(--portal-bg);
+    color: var(--portal-text);
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    padding-top: 0;
+    padding-bottom: 2.5rem;
 }
 
-/* Set width on the form input elements since they're 100% wide by default */
-input,
-select,
-textarea {
-    max-width: 280px;
+/* Navbar styling */
+.portal-navbar {
+    background: linear-gradient(90deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
+    box-shadow: 0 4px 18px rgba(30, 27, 75, 0.16);
 }
+
+.portal-brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+/* Hero banner on Enrollments Index */
+.portal-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: linear-gradient(120deg, rgba(49, 46, 129, 0.92), rgba(13, 148, 136, 0.85));
+    color: #ffffff;
+    box-shadow: 0 12px 28px rgba(49, 46, 129, 0.18);
+}
+
+.portal-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.portal-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Soft cards and hover feedback */
+.portal-card {
+    border: 0;
+    border-radius: 1.15rem;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+.stat-card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
+    }
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+/* Split Login cover image */
+.login-cover-wrapper {
+    position: relative;
+    min-height: 100%;
+    background: linear-gradient(160deg, #312e81 0%, #0d9488 100%);
+}
+
+.login-cover-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.48;
+}
+
+.login-cover-overlay {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(49, 46, 129, 0.25) 100%);
+}
+
+/* Course thumbnail & student initial avatar */
+.course-thumb {
+    width: 58px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.student-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--portal-primary), var(--portal-accent));
+    color: #ffffff;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Table row polish */
+.portal-table thead th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--portal-muted);
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+}
+
+.portal-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+    .portal-table tbody tr:hover {
+        background-color: #f8fafc;
+    }
+
+/* Soft status badges */
+.badge-soft-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-soft-info {
+    background-color: #e0f2fe;
+    color: #075985;
+}
+
+.badge-soft-success {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge-soft-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-soft-primary {
+    background-color: #e0e7ff;
+    color: #3730a3;
+}
+
+.btn-portal {
+    background-color: var(--portal-primary);
+    border-color: var(--portal-primary);
+    color: #ffffff;
+}
+
+    .btn-portal:hover {
+        background-color: var(--portal-primary-dark);
+        border-color: var(--portal-primary-dark);
+        color: #ffffff;
+    }

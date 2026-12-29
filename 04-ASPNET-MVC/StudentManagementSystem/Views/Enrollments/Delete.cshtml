@@ -1,26 +1,120 @@
 ﻿@model StudentManagementSystem.Models.Db.Enrollment
+@{
+    ViewBag.Title = "Delete Enrollment";
+    string studentName = (ViewBag.StudentName as string);
+    if (string.IsNullOrWhiteSpace(studentName))
+        {
+        studentName = "Student";
+        }
+    string initial = studentName.Substring(0, 1).ToUpper();
 
-<div class="row justify-content-center mt-4">
-    <div class="col-md-6">
-        <div class="card border-danger">
-            <div class="card-header bg-danger text-white">
-                Delete Enrollment?
+    string courseName = (ViewBag.CourseName as string);
+    if (string.IsNullOrWhiteSpace(courseName))
+        {
+        courseName = "Course";
+        }
+
+    string courseImg = "~/Content/images/software-track.jpg";
+    if (courseName.Contains("Web"))
+        {
+        courseImg = "~/Content/images/web-track.jpg";
+        }
+    else if (courseName.Contains("Data"))
+        {
+        courseImg = "~/Content/images/data-track.jpg";
+        }
+
+    string status = string.IsNullOrWhiteSpace(Model.Status) ? "Pending" : Model.Status;
+    string statusClass = "badge-soft-warning";
+    if (status == "Completed")
+        {
+        statusClass = "badge-soft-success";
+        }
+    else if (status == "Preparing")
+        {
+        statusClass = "badge-soft-info";
+        }
+    else if (status == "Cancelled")
+        {
+        statusClass = "badge-soft-danger";
+        }
+}
+
+<div class="row justify-content-center py-2">
+    <div class="col-lg-6">
+        <div class="card portal-card overflow-hidden">
+            <div class="card-header bg-white border-bottom py-3 px-4 d-flex align-items-center gap-2">
+                <span class="stat-icon badge-soft-danger" style="width: 38px; height: 38px; font-size: 1.1rem;">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                </span>
+                <div>
+                    <h4 class="fw-bold mb-0">Delete Enrollment #@Model.EnrollmentID?</h4>
+                    <div class="small text-muted">Review the registration details before confirming</div>
+                </div>
             </div>
-            <div class="card-body">
-                <p><strong>Student:</strong> @ViewBag.StudentName</p>
-                <p><strong>Course:</strong> @ViewBag.CourseName</p>
-                <p><strong>Months:</strong> @Model.Months</p>
+
+            <div class="card-body p-4">
+                <div class="alert alert-danger d-flex align-items-start gap-2 small mb-4">
+                    <i class="bi bi-info-circle-fill mt-1"></i>
+                    <div>
+                        This action permanently removes the enrollment from the database and cannot be undone.
+                    </div>
+                </div>
+
+                <div class="bg-light border rounded-3 p-3 mb-4">
+                    <div class="d-flex align-items-center gap-3 pb-3 mb-3 border-bottom">
+                        <span class="student-avatar">@initial</span>
+                        <div>
+                            <div class="fw-semibold">@studentName</div>
+                            <div class="small text-muted">
+                                <i class="bi bi-geo-alt me-1"></i>@Model.Address
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="@Url.Content(courseImg)"
+                                 alt="@courseName"
+                                 class="course-thumb" />
+                            <div>
+                                <div class="small text-muted">Course Track</div>
+                                <div class="fw-semibold">@courseName</div>
+                            </div>
+                        </div>
+                        <span class="badge @statusClass rounded-pill px-3 py-1">@status</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top small">
+                        <span>
+                            <i class="bi bi-clock me-1 text-muted"></i>
+                            <strong>@Model.Months</strong> months
+                        </span>
+                        @if (Model.IsScholarship)
+                            {
+                            <span class="badge badge-soft-success rounded-pill px-3 py-1">
+                                <i class="bi bi-award me-1"></i>Scholarship
+                            </span>
+                            }
+                        else
+                            {
+                            <span class="badge bg-white text-muted border rounded-pill px-3 py-1">No Scholarship</span>
+                            }
+                    </div>
+                </div>
 
                 @using (Html.BeginForm("Delete", "Enrollments",
                     new { id = Model.EnrollmentID },
                     FormMethod.Post, null))
                     {
                     @Html.AntiForgeryToken()
-                    <button type="submit" class="btn btn-danger">
-                        Yes, Delete
-                    </button>
-                    @Html.ActionLink("Cancel", "Index", null,
-                        new { @class = "btn btn-outline-secondary" })
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger rounded-pill px-4 fw-semibold">
+                            <i class="bi bi-trash3-fill me-1"></i>Yes, Delete
+                        </button>
+                        @Html.ActionLink("Cancel", "Index", null,
+                            new { @class = "btn btn-outline-secondary rounded-pill px-4" })
+                    </div>
                     }
             </div>
         </div>
