@@ -1,0 +1,101 @@
+﻿@model IEnumerable<StudentManagementSystem.Models.Db.Enrollment>
+@{
+    ViewBag.Title = "My Enrollments";
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">
+            <i class="bi bi-journal-check text-primary me-2"></i>My Enrollments
+        </h2>
+        <p class="text-muted small mb-0">
+            Track history saved under your student account.
+        </p>
+    </div>
+    @Html.ActionLink("Browse Courses", "Index", "Catalog", null,
+        new { @class = "btn btn-portal rounded-pill px-4 align-self-start" })
+</div>
+
+@if (!Model.Any())
+    {
+    <div class="card portal-card p-5 text-center">
+        <span class="stat-icon badge-soft-warning mx-auto mb-3" style="width: 56px; height: 56px; font-size: 1.5rem;">
+            <i class="bi bi-journal-x"></i>
+        </span>
+        <h4 class="fw-bold mb-1">No enrollments yet</h4>
+        <p class="text-muted mb-4">Explore our catalog and complete checkout to see your history here.</p>
+        @Html.ActionLink("Browse Courses", "Index", "Catalog", null,
+            new { @class = "btn btn-portal rounded-pill px-4 align-self-center" })
+    </div>
+    }
+else
+    {
+    <div class="row g-3">
+        @foreach (var e in Model)
+            {
+            string courseName = (e.Course != null && !string.IsNullOrWhiteSpace(e.Course.CourseName))
+                ? e.Course.CourseName
+                : "Course #" + e.CourseID;
+            string imgPath = (e.Course != null && !string.IsNullOrWhiteSpace(e.Course.ImagePath))
+                ? e.Course.ImagePath
+                : "~/Content/images/software-track.jpg";
+
+            string status = string.IsNullOrWhiteSpace(e.Status) ? "Pending" : e.Status;
+            string statusClass = "badge-soft-warning";
+            if (status == "Completed")
+                {
+                statusClass = "badge-soft-success";
+                }
+            else if (status == "Preparing")
+                {
+                statusClass = "badge-soft-info";
+                }
+            else if (status == "Cancelled")
+                {
+                statusClass = "badge-soft-danger";
+                }
+
+            <div class="col-md-6">
+                <div class="card portal-card h-100 p-4">
+                    <div class="d-flex justify-content-between align-items-start gap-2 pb-3 mb-3 border-bottom">
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="@Url.Content(imgPath)"
+                                 alt="@courseName"
+                                 class="course-thumb" />
+                            <div>
+                                <div class="small text-muted">Enrollment #@e.EnrollmentID</div>
+                                <div class="fw-bold">@courseName</div>
+                            </div>
+                        </div>
+                        <span class="badge @statusClass rounded-pill px-3 py-1">@status</span>
+                    </div>
+
+                    <div class="small text-muted d-flex flex-column gap-2">
+                        <div>
+                            <i class="bi bi-hash me-1"></i>
+                            Course ID: <strong class="text-dark">@e.CourseID</strong>
+                            &nbsp;&middot;&nbsp;
+                            Months / Qty: <strong class="text-dark">@e.Months</strong>
+                        </div>
+                        <div>
+                            <i class="bi bi-geo-alt me-1"></i>
+                            Address: <span class="text-dark">@e.Address</span>
+                        </div>
+                        <div>
+                            <i class="bi bi-award me-1"></i>
+                            Scholarship:
+                            @if (e.IsScholarship)
+                                {
+                                <span class="badge badge-soft-success rounded-pill px-2 py-1 ms-1">Yes</span>
+                                }
+                            else
+                                {
+                                <span class="badge bg-light text-muted border rounded-pill px-2 py-1 ms-1">No</span>
+                                }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+    </div>
+    }

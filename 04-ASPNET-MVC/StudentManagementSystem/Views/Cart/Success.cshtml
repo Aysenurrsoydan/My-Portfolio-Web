@@ -1,0 +1,36 @@
+﻿@{
+    ViewBag.Title = "Enrollment Received";
+    int totalItems = (ViewBag.TotalItems is int) ? (int)ViewBag.TotalItems : 0;
+    decimal totalPrice = (ViewBag.TotalPrice is decimal) ? (decimal)ViewBag.TotalPrice : 0m;
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-lg-6">
+        <div class="card portal-card p-4 p-md-5 text-center">
+            <span class="stat-icon badge-soft-success mx-auto mb-3"
+                  style="width: 68px; height: 68px; font-size: 2rem;">
+                <i class="bi bi-check-circle-fill"></i>
+            </span>
+
+            <h2 class="fw-bold mb-2">Enrollment received!</h2>
+
+            @if (totalItems > 0)
+                {
+                <div class="alert alert-success rounded-pill d-inline-block px-4 py-2 fw-semibold mb-3">
+                    @totalItems item(s) / month(s) &middot; Total @(totalPrice.ToString("N2")) TL
+                </div>
+                }
+
+            <p class="text-muted mb-4">
+                Your enrollment rows have been saved to your account and your temporary cart has been cleared.
+            </p>
+
+            <div class="d-flex justify-content-center flex-wrap gap-2">
+                @Html.ActionLink("My Enrollments", "MyEnrollments", "Cart", null,
+                    new { @class = "btn btn-portal rounded-pill px-4 fw-semibold" })
+                @Html.ActionLink("Back to Courses", "Index", "Catalog", null,
+                    new { @class = "btn btn-outline-secondary rounded-pill px-4" })
+            </div>
+        </div>
+    </div>
+</div>

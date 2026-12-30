@@ -1,0 +1,120 @@
+﻿@using System.Collections.Generic
+@using System.Linq
+@model IEnumerable<StudentManagementSystem.Models.Db.Course>
+@{
+    ViewBag.Title = "My Cart";
+    var qty = ViewBag.Quantities as Dictionary<int, int> ?? new Dictionary<int, int>();
+    decimal grandTotal = 0m;
+    int totalItems = 0;
+
+    foreach (var item in Model)
+        {
+        int count = qty.ContainsKey(item.CourseID) ? qty[item.CourseID] : 0;
+        totalItems += count;
+        grandTotal += item.Price * count;
+        }
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">
+            <i class="bi bi-cart3 text-primary me-2"></i>My Cart
+        </h2>
+        <p class="text-muted small mb-0">
+            Review your selected tracks, durations, and total before submitting.
+        </p>
+    </div>
+    <a href="@Url.Action("Index", "Catalog")"
+       class="btn btn-outline-secondary rounded-pill px-4 align-self-start">
+        <i class="bi bi-arrow-left me-1"></i>Continue Browsing
+    </a>
+</div>
+
+@if (!Model.Any())
+    {
+    <div class="card portal-card p-5 text-center">
+        <span class="stat-icon badge-soft-info mx-auto mb-3" style="width: 56px; height: 56px; font-size: 1.5rem;">
+            <i class="bi bi-cart-x"></i>
+        </span>
+        <h4 class="fw-bold mb-1">Your cart is empty</h4>
+        <p class="text-muted mb-4">Browse the catalog and add a learning track to get started.</p>
+        @Html.ActionLink("Browse Courses", "Index", "Catalog", null,
+            new { @class = "btn btn-portal rounded-pill px-4 align-self-center" })
+    </div>
+    }
+else
+    {
+    <div class="card portal-card overflow-hidden">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light small text-uppercase text-muted">
+                    <tr>
+                        <th class="ps-4 py-3">Course Track</th>
+                        <th class="py-3 text-center">Qty / Months</th>
+                        <th class="py-3 text-end">Unit Price</th>
+                        <th class="py-3 text-end">Line Total</th>
+                        <th class="pe-4 py-3 text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model)
+                        {
+                        int count = qty.ContainsKey(c.CourseID) ? qty[c.CourseID] : 0;
+                        decimal lineTotal = c.Price * count;
+                        string imgPath = !string.IsNullOrWhiteSpace(c.ImagePath)
+                            ? c.ImagePath
+                            : "~/Content/images/software-track.jpg";
+
+                        <tr>
+                            <td class="ps-4 py-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="@Url.Content(imgPath)"
+                                         alt="@c.CourseName"
+                                         class="course-thumb" />
+                                    <div>
+                                        <div class="fw-semibold">@c.CourseName</div>
+                                        <div class="small text-muted">
+                                            @(string.IsNullOrWhiteSpace(c.Category) ? "General" : c.Category)
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge badge-soft-info rounded-pill px-3 py-1">
+                                    @count
+                                </span>
+                            </td>
+                            <td class="text-end text-muted">
+                                @(c.Price.ToString("N2")) TL
+                            </td>
+                            <td class="text-end fw-bold text-success">
+                                @(lineTotal.ToString("N2")) TL
+                            </td>
+                            <td class="pe-4 text-end">
+                                @using (Html.BeginForm("Remove", "Cart", FormMethod.Post, new { @class = "d-inline" }))
+                                    {
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("courseId", c.CourseID)
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                        <i class="bi bi-trash3 me-1"></i>Remove
+                                    </button>
+                                    }
+                            </td>
+                        </tr>
+                        }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-footer bg-light border-top p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <div class="small text-muted">Total (@totalItems item(s) / month(s))</div>
+                <div class="fs-3 fw-bold text-success mb-0">
+                    @(grandTotal.ToString("N2")) TL
+                </div>
+            </div>
+            @Html.ActionLink("Proceed to Checkout", "Checkout", "Cart", null,
+                new { @class = "btn btn-success rounded-pill px-5 py-2 fw-semibold" })
+        </div>
+    </div>
+    }

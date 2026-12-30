@@ -1,0 +1,94 @@
+﻿@using System.Collections.Generic
+@model IEnumerable<StudentManagementSystem.Models.Db.Course>
+@{
+    ViewBag.Title = "Checkout";
+    var qty = ViewBag.Quantities as Dictionary<int, int> ?? new Dictionary<int, int>();
+    decimal total = (ViewBag.Total is decimal) ? (decimal)ViewBag.Total : 0m;
+    string currentAddress = ViewBag.Address as string ?? "";
+    bool isScholarship = (ViewBag.IsScholarship is bool) && (bool)ViewBag.IsScholarship;
+}
+
+<div class="row justify-content-center py-2">
+    <div class="col-lg-10">
+        <div class="card portal-card overflow-hidden">
+            <div class="card-header bg-white border-bottom py-3 px-4 d-flex align-items-center gap-2">
+                <span class="stat-icon badge-soft-success" style="width: 38px; height: 38px; font-size: 1.1rem;">
+                    <i class="bi bi-check2-square"></i>
+                </span>
+                <div>
+                    <h4 class="fw-bold mb-0">Checkout &amp; Confirm Enrollment</h4>
+                    <div class="small text-muted">Enter your address to save selected tracks to your account</div>
+                </div>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    <!-- Left: Summary -->
+                    <div class="col-md-5">
+                        <div class="bg-light border rounded-3 p-3 h-100">
+                            <h6 class="fw-bold text-uppercase small text-muted mb-3">
+                                <i class="bi bi-receipt me-1"></i>Enrollment Summary
+                            </h6>
+
+                            @foreach (var c in Model)
+                                {
+                                int count = qty.ContainsKey(c.CourseID) ? qty[c.CourseID] : 0;
+                                decimal lineTotal = c.Price * count;
+
+                                <div class="d-flex justify-content-between align-items-center py-2 border-bottom small">
+                                    <div>
+                                        <div class="fw-semibold">@c.CourseName</div>
+                                        <div class="text-muted">@count month(s) &times; @(c.Price.ToString("N2")) TL</div>
+                                    </div>
+                                    <span class="fw-semibold">@(lineTotal.ToString("N2")) TL</span>
+                                </div>
+                                }
+
+                            <div class="d-flex justify-content-between align-items-center pt-3">
+                                <span class="fw-bold">Total</span>
+                                <span class="fs-4 fw-bold text-success">@(total.ToString("N2")) TL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Delivery / Address Form -->
+                    <div class="col-md-7">
+                        @using (Html.BeginForm("Checkout", "Cart", FormMethod.Post))
+                            {
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(false, "",
+                                new { @class = "alert alert-danger py-2 small" })
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small" for="address">
+                                    Campus / Delivery Address
+                                </label>
+                                <textarea id="address" name="address" rows="4" maxlength="150"
+                                          class="form-control"
+                                          placeholder="Campus building, dorm, or city address...">@currentAddress</textarea>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input id="isScholarship" name="isScholarship"
+                                       type="checkbox" value="true"
+                                       class="form-check-input"
+                                       @(isScholarship ? "checked" : "") />
+                                <label class="form-check-label fw-medium" for="isScholarship">
+                                    <i class="bi bi-award text-success me-1"></i>Scholarship / Gift Request
+                                </label>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="submit" class="btn btn-success rounded-pill px-4 py-2 fw-semibold">
+                                    <i class="bi bi-bag-check-fill me-1"></i>Confirm Enrollment
+                                </button>
+                                @Html.ActionLink("Back to Cart", "Index", "Cart", null,
+                                    new { @class = "btn btn-outline-secondary rounded-pill px-4 py-2" })
+                            </div>
+                            }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
