@@ -23,6 +23,13 @@ namespace StudentManagementSystem.Models.Db
         public int CourseID { get; set; }
         public string CourseName { get; set; }
         public decimal Price { get; set; }
+        public string ImagePath { get; set; }
+        public string Category { get; set; }
+        public string Description { get; set; }
+        public string Syllabus { get; set; }
+        public Nullable<int> DurationHours { get; set; }
+        public int SeatCapacity { get; set; }
+        public bool IsAvailable { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Enrollment> Enrollment { get; set; }

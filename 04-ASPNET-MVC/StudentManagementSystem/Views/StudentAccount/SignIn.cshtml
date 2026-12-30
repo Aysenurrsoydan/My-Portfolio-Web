@@ -1,0 +1,80 @@
+﻿@{
+    ViewBag.Title = "Student Sign In";
+    string currentEmail = ViewBag.Email as string ?? "";
+}
+
+<div class="row justify-content-center align-items-center py-4">
+    <div class="col-lg-9 col-xl-8">
+        <div class="card portal-card overflow-hidden">
+            <div class="row g-0">
+                <div class="col-md-5 d-none d-md-block">
+                    <div class="login-cover-wrapper">
+                        <img src="@Url.Content("~/Content/images/login-student.jpg")"
+                             alt="Student studying"
+                             class="login-cover-img" />
+                        <div class="login-cover-overlay d-flex flex-column justify-content-end p-4 text-white">
+                            <span class="badge bg-light text-dark align-self-start mb-2 rounded-pill px-3">
+                                <i class="bi bi-mortarboard-fill text-primary me-1"></i>Student Access
+                            </span>
+                            <h3 class="fw-bold mb-2">Pick up right where you left off.</h3>
+                            <p class="small text-white-50 mb-0">
+                                Sign in to add course tracks to your cart and view your saved enrollments.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-7 p-4 p-lg-5 bg-white">
+                    <div class="mb-4">
+                        <div class="d-inline-flex align-items-center gap-2 text-primary fw-semibold small mb-1">
+                            <i class="bi bi-person-circle"></i>Student Portal
+                        </div>
+                        <h2 class="fw-bold mb-1">Student Sign In</h2>
+                        <p class="text-muted small mb-0">
+                            Enter your registered email and password to continue.
+                        </p>
+                    </div>
+
+                    @using (Html.BeginForm("SignIn", "StudentAccount", FormMethod.Post))
+                        {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "",
+                            new { @class = "alert alert-danger py-2 small" })
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold small" for="email">Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-envelope text-muted"></i>
+                                </span>
+                                @Html.TextBox("email", currentEmail,
+                                    new { @class = "form-control border-start-0", type = "email", placeholder = "student@example.com" })
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold small" for="password">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-key text-muted"></i>
+                                </span>
+                                @Html.Password("password", null,
+                                    new { @class = "form-control border-start-0", placeholder = "Enter password" })
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-portal w-100 py-2 rounded-3 fw-semibold mb-3">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+                        </button>
+
+                        <div class="text-center small text-muted">
+                            New student?
+                            @Html.ActionLink("Sign Up", "SignUp", "StudentAccount", null,
+                                new { @class = "fw-semibold text-decoration-none ms-1" })
+                        </div>
+                        }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

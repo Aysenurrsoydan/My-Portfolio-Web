@@ -26,6 +26,8 @@
     <Property Name="StudentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
     <Property Name="StudentName" Type="nvarchar" Nullable="false" MaxLength="60" />
     <Property Name="City" Type="nvarchar" Nullable="false" MaxLength="60" />
+	<Property Name="Email" Type="nvarchar" Nullable="true" MaxLength="120" />
+	<Property Name="PasswordHash" Type="nvarchar" Nullable="true" MaxLength="255" />
   </EntityType>
   <EntityType Name="Courses">
     <Key>
@@ -34,6 +36,13 @@
     <Property Name="CourseID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
     <Property Name="CourseName" Type="nvarchar" Nullable="false" MaxLength="80" />
     <Property Name="Price" Type="decimal" Nullable="false" Precision="10" Scale="2" />
+	  <Property Name="ImagePath" Type="nvarchar" Nullable="true" MaxLength="260" />
+	  <Property Name="Category" Type="nvarchar" Nullable="true" MaxLength="60" />
+	  <Property Name="Description" Type="nvarchar" Nullable="true" MaxLength="500" />
+	  <Property Name="Syllabus" Type="nvarchar" Nullable="true" MaxLength="300" />
+	  <Property Name="DurationHours" Type="int" Nullable="true" />
+	  <Property Name="SeatCapacity" Type="int" Nullable="false" />
+	  <Property Name="IsAvailable" Type="bit" Nullable="false" />
   </EntityType>
   <EntityType Name="Enrollments">
     <Key>
@@ -104,6 +113,8 @@
           <Property Name="StudentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="StudentName" Type="String" Nullable="false" MaxLength="60" />
           <Property Name="City" Type="String" Nullable="false" MaxLength="60" />
+		  <Property Name="Email" Type="String" Nullable="true" MaxLength="120" FixedLength="false" Unicode="true" />
+		  <Property Name="PasswordHash" Type="String" Nullable="true" MaxLength="255" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Enrollment" Relationship="StudentManagementModel.StudentEnrollment" FromRole="Student" ToRole="Enrollment" />
         </EntityType>
         <EntityType Name="Course">
@@ -113,6 +124,13 @@
           <Property Name="CourseID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="CourseName" Type="String" Nullable="false" MaxLength="80" />
           <Property Name="Price" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+		  <Property Name="ImagePath" Type="String" Nullable="true" MaxLength="260" FixedLength="false" Unicode="true" />
+		  <Property Name="Category" Type="String" Nullable="true" MaxLength="60" FixedLength="false" Unicode="true" />
+		  <Property Name="Description" Type="String" Nullable="true" MaxLength="500" FixedLength="false" Unicode="true" />
+		  <Property Name="Syllabus" Type="String" Nullable="true" MaxLength="300" FixedLength="false" Unicode="true" />
+		  <Property Name="DurationHours" Type="Int32" Nullable="true" />
+		  <Property Name="SeatCapacity" Type="Int32" Nullable="false" />
+		  <Property Name="IsAvailable" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="Enrollment" Relationship="StudentManagementModel.CourseEnrollment" FromRole="Course" ToRole="Enrollment" />
         </EntityType>
         <EntityType Name="Enrollment">
@@ -173,6 +191,8 @@
           <ScalarProperty Name="StudentID" ColumnName="StudentID" />
           <ScalarProperty Name="StudentName" ColumnName="StudentName" />
           <ScalarProperty Name="City" ColumnName="City" />
+			<ScalarProperty Name="Email" ColumnName="Email" />
+			<ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -182,6 +202,13 @@
           <ScalarProperty Name="CourseID" ColumnName="CourseID" />
           <ScalarProperty Name="CourseName" ColumnName="CourseName" />
           <ScalarProperty Name="Price" ColumnName="Price" />
+			<ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+			<ScalarProperty Name="Category" ColumnName="Category" />
+			<ScalarProperty Name="Description" ColumnName="Description" />
+			<ScalarProperty Name="Syllabus" ColumnName="Syllabus" />
+			<ScalarProperty Name="DurationHours" ColumnName="DurationHours" />
+			<ScalarProperty Name="SeatCapacity" ColumnName="SeatCapacity" />
+			<ScalarProperty Name="IsAvailable" ColumnName="IsAvailable" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>

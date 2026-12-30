@@ -1,0 +1,91 @@
+﻿@model StudentManagementSystem.Models.Db.Course
+@{
+    ViewBag.Title = Model.CourseName;
+    string imgPath = !string.IsNullOrWhiteSpace(Model.ImagePath)
+        ? Model.ImagePath
+        : "~/Content/images/software-track.jpg";
+    string categoryText = !string.IsNullOrWhiteSpace(Model.Category)
+        ? Model.Category
+        : "-";
+    string descText = !string.IsNullOrWhiteSpace(Model.Description)
+        ? Model.Description
+        : "-";
+    string syllabusText = !string.IsNullOrWhiteSpace(Model.Syllabus)
+        ? Model.Syllabus
+        : "-";
+    string durationText = Model.DurationHours.HasValue
+        ? Model.DurationHours.Value + " hours"
+        : "-";
+}
+
+<div class="mb-3">
+    <a href="@Url.Action("Index", "Catalog")"
+       class="text-decoration-none text-muted small fw-semibold">
+        <i class="bi bi-arrow-left me-1"></i>Back to Course Catalog
+    </a>
+</div>
+
+<div class="card portal-card overflow-hidden">
+    <div class="row g-0">
+        <!-- Left visual -->
+        <div class="col-md-5 bg-light">
+            <img src="@Url.Content(imgPath)"
+                 alt="@Model.CourseName"
+                 class="img-fluid h-100 w-100"
+                 style="min-height: 320px; object-fit: cover;" />
+        </div>
+
+        <!-- Right attributes and enrollment form -->
+        <div class="col-md-7 p-4 p-lg-5 bg-white">
+            <span class="badge badge-soft-primary rounded-pill px-3 py-1 mb-2 fw-semibold">
+                @categoryText
+            </span>
+            <h2 class="fw-bold mb-1">@Model.CourseName</h2>
+            <div class="fs-3 fw-bold text-success mb-4">
+                @(Model.Price.ToString("N2")) TL
+            </div>
+
+            <div class="bg-light rounded-3 p-3 mb-4">
+                <dl class="row mb-0 small">
+                    <dt class="col-sm-4 text-muted">Category</dt>
+                    <dd class="col-sm-8 fw-medium">@categoryText</dd>
+
+                    <dt class="col-sm-4 text-muted">Description</dt>
+                    <dd class="col-sm-8">@descText</dd>
+
+                    <dt class="col-sm-4 text-muted">Syllabus</dt>
+                    <dd class="col-sm-8">@syllabusText</dd>
+
+                    <dt class="col-sm-4 text-muted">Duration</dt>
+                    <dd class="col-sm-8 fw-medium">@durationText</dd>
+
+                    <dt class="col-sm-4 text-muted mb-0">Available Seats</dt>
+                    <dd class="col-sm-8 mb-0 fw-semibold text-primary">@Model.SeatCapacity</dd>
+                </dl>
+            </div>
+
+            @using (Html.BeginForm("Add", "Cart", FormMethod.Post))
+                {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("courseId", Model.CourseID)
+
+                <div class="row g-3 align-items-end">
+                    <div class="col-sm-4">
+                        <label class="form-label fw-semibold small text-muted" for="quantity">
+                            Months / Qty
+                        </label>
+                        <input id="quantity" name="quantity" type="number"
+                               min="1" value="1" class="form-control" />
+                    </div>
+                    <div class="col-sm-8 d-flex gap-2">
+                        <button type="submit" class="btn btn-success rounded-pill px-4 fw-semibold flex-fill">
+                            <i class="bi bi-cart-plus-fill me-1"></i>Add to Cart
+                        </button>
+                        @Html.ActionLink("Back to Courses", "Index", "Catalog", null,
+                            new { @class = "btn btn-outline-secondary rounded-pill px-3" })
+                    </div>
+                </div>
+                }
+        </div>
+    </div>
+</div>

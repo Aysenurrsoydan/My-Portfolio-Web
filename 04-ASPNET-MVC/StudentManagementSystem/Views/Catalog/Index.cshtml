@@ -1,0 +1,147 @@
+﻿@model IEnumerable<StudentManagementSystem.Models.Db.Course>
+@{
+    ViewBag.Title = "Course Catalog";
+    string currentSearch = ViewBag.Search as string ?? "";
+    string currentCategory = ViewBag.Category as string ?? "";
+    string currentSort = ViewBag.Sort as string ?? "name";
+}
+
+<!-- Hero banner -->
+<div class="portal-hero p-4 p-md-5 mb-4">
+    <img src="@Url.Content("~/Content/images/hero-campus.jpg")"
+         alt="Course catalog banner"
+         class="portal-hero-img" />
+    <div class="portal-hero-content d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <span class="badge bg-white text-dark rounded-pill px-3 py-1 mb-2 fw-semibold">
+                <i class="bi bi-compass-fill text-primary me-1"></i>Explore Tracks
+            </span>
+            <h1 class="fw-bold mb-1">Course Catalog</h1>
+            <p class="mb-0 text-white-50">
+                Browse learning tracks freely. Sign in as a student when you are ready to enroll.
+            </p>
+        </div>
+        <div class="bg-white bg-opacity-25 rounded-pill px-4 py-2 fw-semibold">
+            <i class="bi bi-collection-play-fill me-2"></i>@Model.Count() Available
+        </div>
+    </div>
+</div>
+
+<!-- GET filter bar -->
+<div class="card portal-card p-3 p-md-4 mb-4">
+    @using (Html.BeginForm("Index", "Catalog", FormMethod.Get))
+        {
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold small text-muted mb-1" for="search">Search</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0">
+                        <i class="bi bi-search text-muted"></i>
+                    </span>
+                    <input id="search" name="search" value="@currentSearch"
+                           class="form-control border-start-0"
+                           placeholder="Search courses..." />
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label fw-semibold small text-muted mb-1" for="category">Category</label>
+                <select id="category" name="category" class="form-select">
+                    <option value="">All categories</option>
+                    <option value="Core Engineering" @(currentCategory == "Core Engineering" ? "selected" : "")>Core Engineering</option>
+                    <option value="Web Development" @(currentCategory == "Web Development" ? "selected" : "")>Web Development</option>
+                    <option value="Data & Analytics" @(currentCategory == "Data & Analytics" ? "selected" : "")>Data &amp; Analytics</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label fw-semibold small text-muted mb-1" for="sort">Sort by</label>
+                <select id="sort" name="sort" class="form-select">
+                    <option value="name" @(currentSort != "price" ? "selected" : "")>Name (A-Z)</option>
+                    <option value="price" @(currentSort == "price" ? "selected" : "")>Price: low to high</option>
+                </select>
+            </div>
+
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-portal flex-grow-1 rounded-pill fw-semibold">
+                    Filter
+                </button>
+                @Html.ActionLink("Clear", "Index", "Catalog", null,
+                    new { @class = "btn btn-outline-secondary rounded-pill" })
+            </div>
+        </div>
+        }
+</div>
+
+<!-- Course gallery cards -->
+@if (!Model.Any())
+    {
+    <div class="card portal-card p-5 text-center text-muted">
+        <i class="bi bi-search fs-1 d-block mb-2"></i>
+        <h5 class="fw-bold text-dark">No courses matched your filter</h5>
+        <p class="mb-3">Try clearing your search term or picking another category.</p>
+        @Html.ActionLink("Show All Courses", "Index", "Catalog", null,
+            new { @class = "btn btn-portal rounded-pill px-4 align-self-center" })
+    </div>
+    }
+else
+    {
+    <div class="row g-4">
+        @foreach (var c in Model)
+            {
+            string imgPath = !string.IsNullOrWhiteSpace(c.ImagePath)
+                ? c.ImagePath
+                : "~/Content/images/software-track.jpg";
+            string categoryText = !string.IsNullOrWhiteSpace(c.Category)
+                ? c.Category
+                : "General";
+            string descText = !string.IsNullOrWhiteSpace(c.Description)
+                ? c.Description
+                : "Explore this track to learn more.";
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card portal-card stat-card overflow-hidden h-100 d-flex flex-column">
+                    <div class="position-relative">
+                        <img src="@Url.Content(imgPath)"
+                             alt="@c.CourseName"
+                             class="card-img-top"
+                             style="height: 190px; width: 100%; object-fit: cover;" />
+                        <span class="badge bg-white text-dark shadow-sm rounded-pill px-3 py-1 position-absolute top-0 start-0 m-3 fw-semibold">
+                            @categoryText
+                        </span>
+                    </div>
+
+                    <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                        <h5 class="fw-bold mb-1">@c.CourseName</h5>
+                        <p class="text-muted small mb-3 flex-grow-1">@descText</p>
+
+                        <div class="d-flex justify-content-between align-items-center pt-2 mb-3 border-top">
+                            <span class="fs-5 fw-bold text-success">
+                                @(c.Price.ToString("N2")) TL
+                            </span>
+                            <span class="badge badge-soft-info rounded-pill px-3 py-1">
+                                <i class="bi bi-people me-1"></i>@c.SeatCapacity seats
+                            </span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            @Html.ActionLink("Details", "Details", "Catalog",
+                                new { id = c.CourseID },
+                                new { @class = "btn btn-outline-primary rounded-pill flex-fill fw-semibold" })
+
+                            @using (Html.BeginForm("Add", "Cart", FormMethod.Post,
+                                new { @class = "flex-fill" }))
+                                {
+                                @Html.AntiForgeryToken()
+                                @Html.Hidden("courseId", c.CourseID)
+                                <button type="submit" class="btn btn-success rounded-pill w-100 fw-semibold">
+                                    <i class="bi bi-cart-plus me-1"></i>Add
+                                </button>
+                                }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+    </div>
+    }

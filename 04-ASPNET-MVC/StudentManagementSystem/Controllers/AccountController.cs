@@ -47,11 +47,13 @@ namespace StudentManagementSystem.Controllers
                 return View(model);
                 }
 
+            Session.Remove("StudentID");
+            Session.Remove("StudentName");
             Session["AdminID"] = admin.AdminID;
             return RedirectToAction("Index", "Enrollments");
             }
 
-        [HttpGet]
+        [HttpPost]
         public ActionResult Logout()
             {
             Session.Clear();
