@@ -54,27 +54,33 @@
                             </a>
                         </li>
                         }
+                    <li class="nav-item">
+                        <a class="nav-link text-nowrap"
+                           href="@Url.Action("Dashboard", "Enrollments")">
+                            <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                        </a>
+                    </li>
                     else if (Session["AdminID"] != null)
-                        {
-                        <li class="nav-item">
-                            <a class="nav-link text-nowrap"
-                               href="@Url.Action("Index", "Enrollments")">
-                                <i class="bi bi-grid-fill me-1"></i>Enrollments
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-nowrap"
-                               href="@Url.Action("Create", "Enrollments")">
-                                <i class="bi bi-plus-circle me-1"></i>New Enrollment
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-nowrap"
-                               href="@Url.Action("IndexRaw", "Enrollments")">
-                                <i class="bi bi-database me-1"></i>Raw View
-                            </a>
-                        </li>
-                        }
+                    {
+                    <li class="nav-item">
+                        <a class="nav-link text-nowrap"
+                           href="@Url.Action("Index", "Enrollments")">
+                            <i class="bi bi-grid-fill me-1"></i>Enrollments
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-nowrap"
+                           href="@Url.Action("Create", "Enrollments")">
+                            <i class="bi bi-plus-circle me-1"></i>New Enrollment
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-nowrap"
+                           href="@Url.Action("IndexRaw", "Enrollments")">
+                            <i class="bi bi-database me-1"></i>Raw View
+                        </a>
+                    </li>
+                    }
                 </ul>
 
                 <ul class="navbar-nav ms-auto align-items-md-center gap-2">

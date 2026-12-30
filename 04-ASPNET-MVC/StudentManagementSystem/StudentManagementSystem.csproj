@@ -169,6 +169,8 @@
     <Compile Include="Models\Enrollment.cs" />
     <Compile Include="Models\Student.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewModels\EnrollmentStatsViewModel.cs" />
+    <Compile Include="ViewModels\EnrollmentViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="App_Data\StudentManagement.mdf" />
@@ -267,6 +269,7 @@
     <Content Include="Views\Cart\Checkout.cshtml" />
     <Content Include="Views\Cart\Success.cshtml" />
     <Content Include="Views\Cart\MyEnrollments.cshtml" />
+    <Content Include="Views\Enrollments\Dashboard.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />

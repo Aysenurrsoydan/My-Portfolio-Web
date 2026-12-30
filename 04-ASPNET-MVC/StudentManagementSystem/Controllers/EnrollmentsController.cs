@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Web.Mvc;
 using StudentManagementSystem.Models.Db;
+using StudentManagementSystem.ViewModels;
 
 namespace StudentManagementSystem.Controllers
     {
@@ -34,6 +35,7 @@ namespace StudentManagementSystem.Controllers
             return View(enrollments);
             }
 
+        
         [HttpGet]
         public ActionResult Index()
             {
@@ -42,24 +44,69 @@ namespace StudentManagementSystem.Controllers
                 return RedirectToAction("Login", "Account");
                 }
 
-            var enrollments = db.Enrollments
-                .Include("Student")
-                .Include("Course")
-                .OrderByDescending(e => e.EnrollmentID)
-                .ToList();
+            var rows = db.Enrollments
+                         .OrderByDescending(e => e.EnrollmentID)
+                         .Select(e => new EnrollmentViewModel
+                             {
+                             EnrollmentID = e.EnrollmentID,
+                             StudentName = e.Student.StudentName,
+                             CourseName = e.Course.CourseName,
+                             CourseImagePath = e.Course.ImagePath,
+                             Months = e.Months,
+                             Total = e.Months * e.Course.Price,
+                             Status = e.Status
+                             })
+                         .ToList();
 
-            // LINQ query syntax:
-            // from e in db.Enrollments
-            // orderby e.EnrollmentID descending
-            // select e;
-            // MSSQL JOIN concept:
-            // SELECT e.*, s.*, c.*
-            // FROM dbo.Enrollments e
-            // JOIN dbo.Students s ON e.StudentID = s.StudentID
-            // JOIN dbo.Courses c ON e.CourseID = c.CourseID
-            // ORDER BY e.EnrollmentID DESC;
+            return View(rows);
+            }
 
-            return View(enrollments);
+        
+        [HttpGet]
+        public ActionResult Dashboard()
+            {
+            if (Session["AdminID"] == null)
+                {
+                return RedirectToAction("Login", "Account");
+                }
+
+            var vm = new EnrollmentStatsViewModel
+                {
+                TotalEnrollments = db.Enrollments.Count(),
+                PendingEnrollments = db.Enrollments.Count(e => e.Status == "Pending"),
+                PreparingEnrollments = db.Enrollments.Count(e => e.Status == "Preparing"),
+                CompletedEnrollments = db.Enrollments.Count(e => e.Status == "Completed"),
+                CancelledEnrollments = db.Enrollments.Count(e => e.Status == "Cancelled")
+                };
+
+            return View(vm);
+            }
+
+        [ValidateAntiForgeryToken]
+        public ActionResult UpdateStatus(int enrollmentId, string status)
+            {
+            if (Session["AdminID"] == null)
+                {
+                return RedirectToAction("Login", "Account");
+                }
+
+            string[] allowedStatuses = { "Pending", "Preparing", "Completed", "Cancelled" };
+            if (!allowedStatuses.Contains(status))
+                {
+                return new HttpStatusCodeResult(400);
+                }
+
+            var enrollment = db.Enrollments.Find(enrollmentId);
+            if (enrollment == null)
+                {
+                return HttpNotFound();
+                }
+
+            enrollment.Status = status;
+            db.SaveChanges();
+
+            TempData["StatusMessage"] = "Enrollment #" + enrollmentId + " updated to " + status + ".";
+            return RedirectToAction("Index");
             }
 
         [HttpGet]

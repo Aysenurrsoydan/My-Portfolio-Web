@@ -1,232 +1,126 @@
-﻿@model IEnumerable<StudentManagementSystem.Models.Db.Enrollment>
+﻿@model IEnumerable<StudentManagementSystem.ViewModels.EnrollmentViewModel>
 @{
-    ViewBag.Title = "Enrollments";
-    int totalCount = Model.Count();
-    int scholarshipCount = Model.Count(e => e.IsScholarship);
-    int totalMonths = Model.Any() ? Model.Sum(e => e.Months) : 0;
+    ViewBag.Title = "All Enrollments";
+    string[] statusOptions = { "Pending", "Preparing", "Completed", "Cancelled" };
+    string statusMessage = TempData["StatusMessage"] as string;
 }
 
-<!-- Hero banner -->
-<div class="portal-hero p-4 p-md-5 mb-4">
-    <img src="@Url.Content("~/Content/images/hero-campus.jpg")"
-         alt="Campus banner"
-         class="portal-hero-img" />
-    <div class="portal-hero-content d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-        <div>
-            <span class="badge bg-white text-dark rounded-pill px-3 py-1 mb-2 fw-semibold">
-                <i class="bi bi-calendar3 text-primary me-1"></i>Academic Portal
-            </span>
-            <h1 class="fw-bold mb-1">Student Enrollments</h1>
-            <p class="mb-0 text-white-50">
-                Track active course tracks, scholarship status, and study durations.
-            </p>
-        </div>
-        <a href="@Url.Action("Create", "Enrollments")"
-           class="btn btn-light btn-lg rounded-pill px-4 fw-semibold shadow-sm">
-            <i class="bi bi-plus-circle-fill text-primary me-1"></i>New Enrollment
-        </a>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">
+            <i class="bi bi-grid-fill text-primary me-2"></i>All Enrollments
+        </h2>
+        <p class="text-muted small mb-0">
+            View student and course labels from the ViewModel and update Status per row.
+        </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        @Html.ActionLink("Dashboard", "Dashboard", "Enrollments", null,
+            new { @class = "btn btn-outline-primary rounded-pill px-4 fw-semibold" })
+        @Html.ActionLink("New Enrollment", "Create", "Enrollments", null,
+            new { @class = "btn btn-portal rounded-pill px-4 fw-semibold" })
+        @Html.ActionLink("Raw View", "IndexRaw", "Enrollments", null,
+            new { @class = "btn btn-outline-secondary rounded-pill px-3" })
     </div>
 </div>
 
-<!-- Quick summary cards -->
-<div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card portal-card stat-card p-3">
-            <div class="d-flex align-items-center gap-3">
-                <div class="stat-icon badge-soft-primary">
-                    <i class="bi bi-journal-bookmark-fill"></i>
-                </div>
-                <div>
-                    <div class="text-muted small fw-medium">Total Enrollments</div>
-                    <div class="fs-4 fw-bold">@totalCount</div>
-                </div>
-            </div>
-        </div>
+@if (!string.IsNullOrEmpty(statusMessage))
+    {
+    <div class="alert alert-success border-0 shadow-sm rounded-3 py-2 px-3 small mb-4">
+        <i class="bi bi-check-circle-fill me-1"></i>@statusMessage
     </div>
-    <div class="col-md-4">
-        <div class="card portal-card stat-card p-3">
-            <div class="d-flex align-items-center gap-3">
-                <div class="stat-icon badge-soft-success">
-                    <i class="bi bi-award-fill"></i>
-                </div>
-                <div>
-                    <div class="text-muted small fw-medium">Scholarship Awarded</div>
-                    <div class="fs-4 fw-bold">@scholarshipCount</div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card portal-card stat-card p-3">
-            <div class="d-flex align-items-center gap-3">
-                <div class="stat-icon badge-soft-info">
-                    <i class="bi bi-clock-history"></i>
-                </div>
-                <div>
-                    <div class="text-muted small fw-medium">Total Study Months</div>
-                    <div class="fs-4 fw-bold">@totalMonths</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+    }
 
-<!-- Featured track visual strip -->
-<div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card portal-card overflow-hidden h-100">
-            <img src="@Url.Content("~/Content/images/software-track.jpg")"
-                 alt="Software Track"
-                 style="height: 120px; width: 100%; object-fit: cover;" />
-            <div class="p-3 d-flex justify-content-between align-items-center">
-                <span class="fw-bold">Software Track</span>
-                <span class="badge badge-soft-primary rounded-pill">Core</span>
-            </div>
-        </div>
+@if (!Model.Any())
+    {
+    <div class="card portal-card p-5 text-center text-muted">
+        <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+        <h5 class="fw-bold text-dark">No enrollments found</h5>
+        <p class="mb-3">Once students complete checkout or you add a record, it will appear here.</p>
+        @Html.ActionLink("Create First Enrollment", "Create", "Enrollments", null,
+            new { @class = "btn btn-portal rounded-pill px-4 align-self-center" })
     </div>
-    <div class="col-md-4">
-        <div class="card portal-card overflow-hidden h-100">
-            <img src="@Url.Content("~/Content/images/web-track.jpg")"
-                 alt="Web Track"
-                 style="height: 120px; width: 100%; object-fit: cover;" />
-            <div class="p-3 d-flex justify-content-between align-items-center">
-                <span class="fw-bold">Web Track</span>
-                <span class="badge badge-soft-info rounded-pill">Full-Stack</span>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card portal-card overflow-hidden h-100">
-            <img src="@Url.Content("~/Content/images/data-track.jpg")"
-                 alt="Data Track"
-                 style="height: 120px; width: 100%; object-fit: cover;" />
-            <div class="p-3 d-flex justify-content-between align-items-center">
-                <span class="fw-bold">Data Track</span>
-                <span class="badge badge-soft-success rounded-pill">Analytics</span>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Enrollment table -->
-<div class="card portal-card overflow-hidden">
-    <div class="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center">
-        <h5 class="fw-bold mb-0">
-            <i class="bi bi-people-fill text-primary me-2"></i>Active Registrations
-        </h5>
-        <span class="badge badge-soft-primary rounded-pill px-3">@totalCount records</span>
-    </div>
-
-    @if (!Model.Any())
-        {
-        <div class="p-5 text-center text-muted">
-            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
-            <p class="mb-3">No enrollments yet. Create the first student registration!</p>
-            @Html.ActionLink("Create Enrollment", "Create", null,
-                new { @class = "btn btn-portal rounded-pill px-4" })
-        </div>
-        }
-    else
-        {
+    }
+else
+    {
+    <div class="card portal-card overflow-hidden">
         <div class="table-responsive">
-            <table class="table portal-table align-middle mb-0">
-                <thead>
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light small text-uppercase text-muted">
                     <tr>
-                        <th class="ps-4">#</th>
-                        <th>Student</th>
-                        <th>Course</th>
-                        <th>Duration</th>
-                        <th>Scholarship</th>
-                        <th>Status</th>
-                        <th class="text-end pe-4">Actions</th>
+                        <th class="ps-4 py-3">Enrollment #</th>
+                        <th class="py-3">Student</th>
+                        <th class="py-3">Course Track</th>
+                        <th class="py-3 text-center">Months / Qty</th>
+                        <th class="py-3 text-end">Total</th>
+                        <th class="py-3 text-center">Status</th>
+                        <th class="pe-4 py-3">Update Status</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach (var item in Model)
                         {
-                        string studentName = item.Student.StudentName ?? "Student";
-                        string initial = studentName.Length > 0 ? studentName.Substring(0, 1).ToUpper() : "S";
-                        string courseName = item.Course.CourseName ?? "";
+                        string currentStatus = string.IsNullOrWhiteSpace(item.Status) ? "Pending" : item.Status;
+                        string badgeClass = "badge-soft-warning";
+                        if (currentStatus == "Completed")
+                            {
+                            badgeClass = "badge-soft-success";
+                            }
+                        else if (currentStatus == "Preparing")
+                            {
+                            badgeClass = "badge-soft-info";
+                            }
+                        else if (currentStatus == "Cancelled")
+                            {
+                            badgeClass = "badge-soft-danger";
+                            }
 
-                        string courseImg = "~/Content/images/software-track.jpg";
-                        if (courseName.Contains("Web"))
-                            {
-                            courseImg = "~/Content/images/web-track.jpg";
-                            }
-                        else if (courseName.Contains("Data"))
-                            {
-                            courseImg = "~/Content/images/data-track.jpg";
-                            }
-
-                        string status = string.IsNullOrWhiteSpace(item.Status) ? "Pending" : item.Status;
-                        string statusClass = "badge-soft-warning";
-                        if (status == "Completed")
-                            {
-                            statusClass = "badge-soft-success";
-                            }
-                        else if (status == "Preparing")
-                            {
-                            statusClass = "badge-soft-info";
-                            }
-                        else if (status == "Cancelled")
-                            {
-                            statusClass = "badge-soft-danger";
-                            }
+                        string imgPath = !string.IsNullOrWhiteSpace(item.CourseImagePath)
+                            ? item.CourseImagePath
+                            : "~/Content/images/software-track.jpg";
 
                         <tr>
-                            <td class="ps-4 text-muted fw-semibold">#@item.EnrollmentID</td>
+                            <td class="ps-4 fw-bold text-primary">#@item.EnrollmentID</td>
+                            <td class="fw-semibold">@item.StudentName</td>
                             <td>
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="student-avatar">@initial</span>
-                                    <div>
-                                        <div class="fw-semibold">@studentName</div>
-                                        <div class="small text-muted">
-                                            <i class="bi bi-geo-alt me-1"></i>@item.Address
-                                        </div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <img src="@Url.Content(courseImg)"
-                                         alt="@courseName"
+                                    <img src="@Url.Content(imgPath)"
+                                         alt="@item.CourseName"
                                          class="course-thumb" />
-                                    <span class="fw-medium">@courseName</span>
+                                    <span>@item.CourseName</span>
                                 </div>
                             </td>
-                            <td>
-                                <span class="fw-semibold">@item.Months</span>
-                                <span class="text-muted small">mo</span>
+                            <td class="text-center">
+                                <span class="badge bg-light text-dark border rounded-pill px-3 py-1">
+                                    @item.Months
+                                </span>
                             </td>
-                            <td>
-                                @if (item.IsScholarship)
+                            <td class="text-end fw-bold text-success">
+                                @(item.Total.ToString("N2")) TL
+                            </td>
+                            <td class="text-center">
+                                <span class="badge @badgeClass rounded-pill px-3 py-1">
+                                    @currentStatus
+                                </span>
+                            </td>
+                            <td class="pe-4">
+                                @using (Html.BeginForm("UpdateStatus", "Enrollments", FormMethod.Post,
+                                    new { @class = "d-flex align-items-center gap-2" }))
                                     {
-                                    <span class="badge badge-soft-success rounded-pill px-3 py-1">
-                                        <i class="bi bi-award me-1"></i>Yes
-                                    </span>
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("enrollmentId", item.EnrollmentID)
+                                    @Html.DropDownList("status",
+                                        new SelectList(statusOptions, currentStatus),
+                                        new { @class = "form-select form-select-sm", style = "min-width: 130px;" })
+                                    <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3 text-nowrap">
+                                        Save
+                                    </button>
                                     }
-                                else
-                                    {
-                                    <span class="badge bg-light text-muted rounded-pill px-3 py-1">No</span>
-                                    }
-                            </td>
-                            <td>
-                                <span class="badge @statusClass rounded-pill px-3 py-1">@status</span>
-                            </td>
-                            <td class="text-end pe-4">
-                                <a href="@Url.Action("Edit", "Enrollments", new { id = item.EnrollmentID })"
-                                   class="btn btn-sm btn-outline-warning rounded-pill px-3 me-1">
-                                    <i class="bi bi-pencil-square me-1"></i>Edit
-                                </a>
-                                <a href="@Url.Action("Delete", "Enrollments", new { id = item.EnrollmentID })"
-                                   class="btn btn-sm btn-outline-danger rounded-pill px-3">
-                                    <i class="bi bi-trash3 me-1"></i>Delete
-                                </a>
                             </td>
                         </tr>
                         }
                 </tbody>
             </table>
         </div>
-        }
-</div>
+    </div>
+    }
